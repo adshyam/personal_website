@@ -17,6 +17,7 @@
   const nodeCount = 132;
   const phi = Math.PI * (3 - Math.sqrt(5));
   const sceneStage = document.querySelector(".scene-stage");
+  const portraitRig = document.querySelector("[data-portrait-tilt]");
   const orbitRings = [
     { radius: 1.37, rx: .3, ry: .12, rz: -.22, speed: .006, phase: .2, color: "105,240,212" },
     { radius: 1.22, rx: 1.05, ry: -.2, rz: .48, speed: -.008, phase: 2.1, color: "216,255,104" },
@@ -177,6 +178,12 @@
       sceneStage.style.setProperty("--scene-x", `${px * 7}deg`);
       sceneStage.style.setProperty("--scene-y", `${py * -5}deg`);
     }
+    if (portraitRig) {
+      portraitRig.style.setProperty("--portrait-rx", `${3 - py * 8}deg`);
+      portraitRig.style.setProperty("--portrait-ry", `${-8 + px * 15}deg`);
+      portraitRig.style.setProperty("--portrait-mx", `${(px + .5) * 100}%`);
+      portraitRig.style.setProperty("--portrait-my", `${(py + .5) * 100}%`);
+    }
     if (!dragging) {
       targetY += px * .003; targetX = Math.max(-.55, Math.min(.4, -.12 + py * .26)); return;
     }
@@ -196,6 +203,7 @@
     const progress = max > 0 ? window.scrollY / max : 0;
     document.querySelector(".scroll-progress").style.width = `${progress * 100}%`;
     heroTravel = Math.max(0, Math.min(1, window.scrollY / Math.max(window.innerHeight, 1)));
+    if (portraitRig) portraitRig.style.setProperty("--portrait-lift", `${heroTravel * -34}px`);
     if (!dragging) targetX = -.12 + Math.min(window.scrollY / 1600, .45);
   }, { passive: true });
 
