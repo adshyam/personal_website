@@ -9,12 +9,19 @@
   let targetX = rotationX, targetY = rotationY;
   let dragging = false, lastX = 0, lastY = 0;
   let frame = 0;
+  let heroTravel = 0;
 
   const nodes = [];
   const links = [];
   const stars = [];
-  const nodeCount = 92;
+  const nodeCount = 132;
   const phi = Math.PI * (3 - Math.sqrt(5));
+  const sceneStage = document.querySelector(".scene-stage");
+  const orbitRings = [
+    { radius: 1.37, rx: .3, ry: .12, rz: -.22, speed: .006, phase: .2, color: "105,240,212" },
+    { radius: 1.22, rx: 1.05, ry: -.2, rz: .48, speed: -.008, phase: 2.1, color: "216,255,104" },
+    { radius: 1.48, rx: .75, ry: .82, rz: -.12, speed: .004, phase: 4.2, color: "123,140,255" }
+  ];
 
   for (let i = 0; i < nodeCount; i++) {
     const y = 1 - (i / (nodeCount - 1)) * 2;
@@ -41,7 +48,8 @@
     near.sort((m, n) => m.distance - n.distance).slice(0, 3).forEach(item => links.push([a, item.b]));
   }
 
-  for (let i = 0; i < 85; i++) stars.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + .2, a: Math.random() * .45 + .08 });
+  const signalLinks = links.filter((_, index) => index % 9 === 0).slice(0, 16);
+  for (let i = 0; i < 130; i++) stars.push({ x: Math.random(), y: Math.random(), z: Math.random(), r: Math.random() * 1.5 + .2, a: Math.random() * .45 + .08 });
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
@@ -63,19 +71,55 @@
     return { x: x1, y: y1, z: z2 };
   }
 
+  function rotateLocal(point, rx, ry, rz) {
+    let { x, y, z } = point;
+    let c = Math.cos(rx), s = Math.sin(rx);
+    [y, z] = [y * c - z * s, y * s + z * c];
+    c = Math.cos(ry); s = Math.sin(ry);
+    [x, z] = [x * c - z * s, x * s + z * c];
+    c = Math.cos(rz); s = Math.sin(rz);
+    [x, y] = [x * c - y * s, x * s + y * c];
+    return { x, y, z };
+  }
+
   function project(point) {
     const mobile = width < 800;
     const sceneX = mobile ? width * .53 : width * .72;
     const sceneY = mobile ? height * .31 : height * .47;
-    const scaleBase = Math.min(width * (mobile ? .34 : .29), height * (mobile ? .23 : .36));
+    const scaleBase = Math.min(width * (mobile ? .34 : .29), height * (mobile ? .23 : .36)) * (1 + heroTravel * .16);
     const perspective = 2.8 / (3.35 - point.z);
     return { x: sceneX + point.x * scaleBase * perspective, y: sceneY + point.y * scaleBase * perspective, z: point.z, s: perspective };
+  }
+
+  function drawOrbitRing(ring, index) {
+    const samples = 104;
+    let previous = null;
+    for (let i = 0; i <= samples; i++) {
+      const angle = i / samples * Math.PI * 2;
+      const local = rotateLocal({ x: Math.cos(angle) * ring.radius, y: 0, z: Math.sin(angle) * ring.radius }, ring.rx, ring.ry, ring.rz);
+      const point = project(rotate(local));
+      if (previous) {
+        const alpha = Math.max(.025, (point.z + 1.5) * .075);
+        ctx.beginPath(); ctx.moveTo(previous.x, previous.y); ctx.lineTo(point.x, point.y);
+        ctx.strokeStyle = `rgba(${ring.color},${alpha})`; ctx.lineWidth = index === 1 ? 1 : .7; ctx.stroke();
+      }
+      previous = point;
+    }
+    const angle = frame * ring.speed + ring.phase;
+    const satelliteLocal = rotateLocal({ x: Math.cos(angle) * ring.radius, y: 0, z: Math.sin(angle) * ring.radius }, ring.rx, ring.ry, ring.rz);
+    const satellite = project(rotate(satelliteLocal));
+    const glow = ctx.createRadialGradient(satellite.x, satellite.y, 0, satellite.x, satellite.y, 18);
+    glow.addColorStop(0, `rgba(${ring.color},.95)`); glow.addColorStop(.2, `rgba(${ring.color},.35)`); glow.addColorStop(1, `rgba(${ring.color},0)`);
+    ctx.fillStyle = glow; ctx.fillRect(satellite.x - 18, satellite.y - 18, 36, 36);
+    ctx.beginPath(); ctx.arc(satellite.x, satellite.y, 2.4, 0, Math.PI * 2); ctx.fillStyle = `rgb(${ring.color})`; ctx.fill();
   }
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
     stars.forEach(star => {
-      ctx.beginPath(); ctx.arc(star.x * width, star.y * height, star.r, 0, Math.PI * 2);
+      const drift = (frame * (.015 + star.z * .025)) % (width + 40);
+      const x = (star.x * width - drift + width + 40) % (width + 40) - 20;
+      ctx.beginPath(); ctx.arc(x, star.y * height, star.r * (.6 + star.z * .7), 0, Math.PI * 2);
       ctx.fillStyle = `rgba(205,224,218,${star.a})`; ctx.fill();
     });
 
@@ -83,12 +127,25 @@
     rotationX += (targetX - rotationX) * .055;
     rotationY += (targetY - rotationY) * .055;
 
+    orbitRings.forEach(drawOrbitRing);
     const points = nodes.map(node => project(rotate(node)));
     links.forEach(([a, b]) => {
       const p1 = points[a], p2 = points[b];
       const alpha = Math.max(.025, ((p1.z + p2.z) / 2 + 1.2) * .13);
       ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
       ctx.strokeStyle = `rgba(105,240,212,${alpha})`; ctx.lineWidth = .65; ctx.stroke();
+    });
+
+    signalLinks.forEach(([a, b], index) => {
+      const p1 = points[a], p2 = points[b];
+      const t = (frame * .009 + index * .17) % 1;
+      const x = p1.x + (p2.x - p1.x) * t;
+      const y = p1.y + (p2.y - p1.y) * t;
+      const radius = 9 + Math.max(0, p1.z) * 4;
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      glow.addColorStop(0, index % 3 ? "rgba(105,240,212,.95)" : "rgba(216,255,104,.95)");
+      glow.addColorStop(1, "rgba(105,240,212,0)");
+      ctx.fillStyle = glow; ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
     });
 
     points.map((p, i) => ({ p, i })).sort((a, b) => a.p.z - b.p.z).forEach(({ p, i }) => {
@@ -104,18 +161,24 @@
 
     const center = project({ x: 0, y: 0, z: 0 });
     const gradient = ctx.createRadialGradient(center.x, center.y, 0, center.x, center.y, Math.min(width, height) * .24);
-    gradient.addColorStop(0, "rgba(105,240,212,.09)"); gradient.addColorStop(1, "rgba(105,240,212,0)");
+    gradient.addColorStop(0, "rgba(105,240,212,.16)"); gradient.addColorStop(.28, "rgba(70,115,145,.08)"); gradient.addColorStop(1, "rgba(105,240,212,0)");
     ctx.fillStyle = gradient; ctx.fillRect(0, 0, width, height);
+    ctx.beginPath(); ctx.arc(center.x, center.y, 18 + Math.sin(frame * .025) * 3, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(216,255,104,.28)"; ctx.lineWidth = 1; ctx.stroke();
     frame++;
     if (!reducedMotion) requestAnimationFrame(draw);
   }
 
   function pointerDown(event) { dragging = true; lastX = event.clientX; lastY = event.clientY; canvas.setPointerCapture?.(event.pointerId); }
   function pointerMove(event) {
+    const px = event.clientX / Math.max(width, 1) - .5;
+    const py = event.clientY / Math.max(height, 1) - .5;
+    if (sceneStage) {
+      sceneStage.style.setProperty("--scene-x", `${px * 7}deg`);
+      sceneStage.style.setProperty("--scene-y", `${py * -5}deg`);
+    }
     if (!dragging) {
-      const x = event.clientX / Math.max(width, 1) - .5;
-      const y = event.clientY / Math.max(height, 1) - .5;
-      targetY += x * .003; targetX = Math.max(-.55, Math.min(.4, -.12 + y * .26)); return;
+      targetY += px * .003; targetX = Math.max(-.55, Math.min(.4, -.12 + py * .26)); return;
     }
     targetY += (event.clientX - lastX) * .007;
     targetX = Math.max(-1, Math.min(1, targetX + (event.clientY - lastY) * .007));
@@ -132,6 +195,7 @@
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const progress = max > 0 ? window.scrollY / max : 0;
     document.querySelector(".scroll-progress").style.width = `${progress * 100}%`;
+    heroTravel = Math.max(0, Math.min(1, window.scrollY / Math.max(window.innerHeight, 1)));
     if (!dragging) targetX = -.12 + Math.min(window.scrollY / 1600, .45);
   }, { passive: true });
 
@@ -146,10 +210,23 @@
         const rect = card.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - .5;
         const y = (event.clientY - rect.top) / rect.height - .5;
-        card.style.transform = `perspective(1100px) rotateX(${-y * 3.5}deg) rotateY(${x * 4.5}deg) translateY(-2px)`;
+        card.style.setProperty("--mx", `${(x + .5) * 100}%`);
+        card.style.setProperty("--my", `${(y + .5) * 100}%`);
+        const strength = card.classList.contains("project-card") ? 5.5 : 3.5;
+        card.style.transform = `perspective(1100px) rotateX(${-y * strength}deg) rotateY(${x * strength}deg) translateY(-4px) translateZ(0)`;
       });
       card.addEventListener("mouseleave", () => { card.style.transform = ""; });
     });
+
+    const architecture = document.querySelector("[data-depth-scene]");
+    const stack = architecture?.querySelector(".stack-scene");
+    architecture?.addEventListener("mousemove", event => {
+      const rect = architecture.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      stack.style.transform = `rotateX(${57 - y * 5}deg) rotateZ(${-28 + x * 5}deg) translateX(${5 + x * 3}%)`;
+    });
+    architecture?.addEventListener("mouseleave", () => { stack.style.transform = ""; });
   }
 
   document.getElementById("year").textContent = new Date().getFullYear();
