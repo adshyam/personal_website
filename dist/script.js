@@ -189,7 +189,11 @@
   canvas.addEventListener("pointermove", pointerMove);
   canvas.addEventListener("pointerup", () => { dragging = false; });
   canvas.addEventListener("pointercancel", () => { dragging = false; });
-  window.addEventListener("resize", resize, { passive: true });
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(resize, 140);
+  }, { passive: true });
   document.fonts?.ready.then(resize);
 
   window.addEventListener("scroll", () => {
@@ -205,6 +209,122 @@
     }
   }), { threshold: .12 });
   document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+
+  const metricElements = document.querySelectorAll("[data-count]");
+  if (!reducedMotion && metricElements.length) {
+    metricElements.forEach(element => {
+      element.textContent = `0${element.dataset.suffix || ""}`;
+    });
+    const metricObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const element = entry.target;
+      const target = Number(element.dataset.count || 0);
+      const suffix = element.dataset.suffix || "";
+      const startedAt = performance.now();
+      const duration = 1250;
+      const update = now => {
+        const progress = Math.min(1, (now - startedAt) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        element.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+      metricObserver.unobserve(element);
+    }), { threshold: .6 });
+    metricElements.forEach(element => metricObserver.observe(element));
+  }
+
+  const cursorGlow = document.querySelector(".cursor-glow");
+  if (cursorGlow && !reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    window.addEventListener("pointermove", event => {
+      cursorGlow.style.setProperty("--cx", `${event.clientX}px`);
+      cursorGlow.style.setProperty("--cy", `${event.clientY}px`);
+      cursorGlow.classList.add("active");
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", () => cursorGlow.classList.remove("active"));
+  }
+
+  const themeToggle = document.querySelector(".theme-toggle");
+  const applyTheme = theme => {
+    const light = theme === "light";
+    document.documentElement.dataset.theme = theme;
+    themeToggle?.setAttribute("aria-pressed", String(light));
+    themeToggle?.setAttribute("aria-label", `Switch to ${light ? "dark" : "light"} theme`);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    themeMeta?.setAttribute("content", light ? "#edf2ee" : "#07090f");
+  };
+  applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  themeToggle?.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    applyTheme(nextTheme);
+    try { localStorage.setItem("shyam-theme", nextTheme); } catch (error) {}
+  });
+
+  const phoneButton = document.querySelector(".contact-phone");
+  phoneButton?.addEventListener("click", async () => {
+    const phone = phoneButton.dataset.phone || phoneButton.childNodes[0]?.textContent?.trim() || "";
+    const hint = phoneButton.querySelector(".copy-hint");
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(phone);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = phone;
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand("copy");
+        field.remove();
+      }
+      phoneButton.classList.add("copied");
+      if (hint) hint.textContent = "Copied!";
+      window.setTimeout(() => {
+        phoneButton.classList.remove("copied");
+        if (hint) hint.textContent = "click to copy";
+      }, 1800);
+    } catch (error) {
+      if (hint) hint.textContent = "Copy unavailable";
+    }
+  });
+
+  const githubPanel = document.querySelector("[data-github-user]");
+  async function loadGithubActivity() {
+    if (!githubPanel) return;
+    const username = githubPanel.dataset.githubUser;
+    const recent = document.getElementById("github-recent");
+    try {
+      const [profileResponse, reposResponse] = await Promise.all([
+        fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, { headers: { Accept: "application/vnd.github+json" } }),
+        fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=pushed&per_page=100&type=owner`, { headers: { Accept: "application/vnd.github+json" } })
+      ]);
+      if (!profileResponse.ok || !reposResponse.ok) throw new Error("GitHub activity unavailable");
+      const profile = await profileResponse.json();
+      const repos = await reposResponse.json();
+      const originalRepos = repos.filter(repo => !repo.fork);
+      const totalStars = originalRepos.reduce((sum, repo) => sum + Number(repo.stargazers_count || 0), 0);
+      document.getElementById("github-repos").textContent = String(profile.public_repos ?? originalRepos.length);
+      document.getElementById("github-stars").textContent = String(totalStars);
+      document.getElementById("github-followers").textContent = String(profile.followers ?? 0);
+      recent.replaceChildren(...originalRepos.slice(0, 3).map(repo => {
+        const link = document.createElement("a");
+        link.className = "github-repo";
+        link.href = repo.html_url;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        const name = document.createElement("span");
+        name.textContent = repo.name;
+        const date = document.createElement("span");
+        date.textContent = `Updated ${new Intl.DateTimeFormat("en", { month: "short", year: "numeric" }).format(new Date(repo.pushed_at))}`;
+        link.append(name, date);
+        return link;
+      }));
+      if (!recent.children.length) recent.innerHTML = '<a class="github-repo" href="https://github.com/adshyam" target="_blank" rel="noreferrer"><span>Explore public work</span><span>GitHub ↗</span></a>';
+    } catch (error) {
+      recent.innerHTML = '<a class="github-repo" href="https://github.com/adshyam" target="_blank" rel="noreferrer"><span>View current repositories</span><span>GitHub ↗</span></a>';
+    }
+  }
+  loadGithubActivity();
 
   if (!reducedMotion && window.matchMedia("(hover: hover)").matches) {
     document.querySelectorAll("[data-tilt]").forEach(card => {
