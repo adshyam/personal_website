@@ -5,6 +5,7 @@
   const canvas = document.getElementById("neural-field");
   const ctx = canvas.getContext("2d", { alpha: true });
   let width = 0, height = 0, dpr = 1;
+  let mobileSceneX = 0, mobileSceneY = 0;
   let rotationX = -0.12, rotationY = 0.45;
   let targetX = rotationX, targetY = rotationY;
   let dragging = false, lastX = 0, lastY = 0;
@@ -17,6 +18,23 @@
   const nodeCount = 132;
   const phi = Math.PI * (3 - Math.sqrt(5));
   const sceneStage = document.querySelector(".scene-stage");
+  const dimensionSlider = document.getElementById("dimension-slider");
+  const dimensionValue = document.getElementById("dimension-value");
+  let dimensionTarget = 0;
+  let dimensionCurrent = 0;
+  const hypercubeVertices = Array.from({ length: 16 }, (_, index) => ({
+    x: index & 1 ? 1 : -1,
+    y: index & 2 ? 1 : -1,
+    z: index & 4 ? 1 : -1,
+    w: index & 8 ? 1 : -1
+  }));
+  const hypercubeEdges = [];
+  for (let index = 0; index < 16; index++) {
+    for (let axis = 0; axis < 4; axis++) {
+      const other = index ^ (1 << axis);
+      if (index < other) hypercubeEdges.push({ a: index, b: other, axis });
+    }
+  }
   const orbitRings = [
     { radius: 1.37, rx: .3, ry: .12, rz: -.22, speed: .006, phase: .2, color: "105,240,212" },
     { radius: 1.22, rx: 1.05, ry: -.2, rz: .48, speed: -.008, phase: 2.1, color: "216,255,104" },
@@ -55,6 +73,12 @@
     const rect = canvas.getBoundingClientRect();
     width = rect.width;
     height = rect.height;
+    const mobileVisual = document.querySelector(".mobile-dimension-visual");
+    if (mobileVisual && width < 900) {
+      const visualRect = mobileVisual.getBoundingClientRect();
+      mobileSceneX = visualRect.left - rect.left + visualRect.width / 2;
+      mobileSceneY = visualRect.top - rect.top + visualRect.height / 2;
+    }
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = width * dpr;
     canvas.height = height * dpr;
@@ -83,10 +107,10 @@
   }
 
   function project(point) {
-    const mobile = width < 800;
-    const sceneX = mobile ? width * .53 : width * .72;
-    const sceneY = mobile ? height * .31 : height * .47;
-    const scaleBase = Math.min(width * (mobile ? .34 : .29), height * (mobile ? .23 : .36)) * (1 + heroTravel * .16);
+    const mobile = width < 900;
+    const sceneX = mobile ? mobileSceneX : width * .72;
+    const sceneY = mobile ? mobileSceneY : height * .47;
+    const scaleBase = Math.min(width * (mobile ? .42 : .29), height * (mobile ? .25 : .36)) * (1 + heroTravel * .16);
     const perspective = 2.8 / (3.35 - point.z);
     return { x: sceneX + point.x * scaleBase * perspective, y: sceneY + point.y * scaleBase * perspective, z: point.z, s: perspective };
   }
@@ -114,6 +138,54 @@
     ctx.beginPath(); ctx.arc(satellite.x, satellite.y, 2.4, 0, Math.PI * 2); ctx.fillStyle = `rgb(${ring.color})`; ctx.fill();
   }
 
+  function drawHypercube() {
+    dimensionCurrent += (dimensionTarget - dimensionCurrent) * (reducedMotion ? 1 : .065);
+    const motion = reducedMotion ? 0 : frame;
+    const xwAngle = .4 + dimensionCurrent * Math.PI * 1.8 + motion * .0023;
+    const ywAngle = .3 + dimensionCurrent * Math.PI * .95 + motion * .0015;
+    const zwAngle = -.22 + dimensionCurrent * Math.PI * .55;
+    const mobile = width < 900;
+    const projected = hypercubeVertices.map(vertex => {
+      let { x, y, z, w } = vertex;
+      let c = Math.cos(xwAngle), s = Math.sin(xwAngle);
+      [x, w] = [x * c - w * s, x * s + w * c];
+      c = Math.cos(ywAngle); s = Math.sin(ywAngle);
+      [y, w] = [y * c - w * s, y * s + w * c];
+      c = Math.cos(zwAngle); s = Math.sin(zwAngle);
+      [z, w] = [z * c - w * s, z * s + w * c];
+      const fourthPerspective = 2.65 / (3.35 - w);
+      const size = mobile ? .55 : .7;
+      const point = project(rotate({ x: x * fourthPerspective * size, y: y * fourthPerspective * size, z: z * fourthPerspective * size }));
+      return { ...point, w };
+    });
+
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    hypercubeEdges
+      .map(edge => ({ ...edge, depth: (projected[edge.a].z + projected[edge.b].z) / 2 }))
+      .sort((a, b) => a.depth - b.depth)
+      .forEach(edge => {
+        const p1 = projected[edge.a], p2 = projected[edge.b];
+        const forward = Math.max(0, Math.min(1, (edge.depth + 1.5) / 3));
+        const alpha = (mobile ? .96 : .8) * (.42 + forward * .58);
+        const color = edge.axis === 3 ? `rgba(216,255,104,${alpha})` : edge.axis === 2 ? `rgba(185,154,255,${alpha * .88})` : `rgba(105,240,212,${alpha * .92})`;
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = color; ctx.lineWidth = mobile ? (edge.axis === 3 ? 2.4 : 1.8) : (edge.axis === 3 ? 1.75 : 1.3);
+        ctx.shadowBlur = edge.axis === 3 ? 16 : 11;
+        ctx.shadowColor = edge.axis === 3 ? "rgba(216,255,104,.65)" : "rgba(105,240,212,.48)";
+        ctx.stroke();
+      });
+    ctx.shadowBlur = 12;
+    projected.forEach((point, index) => {
+      const radius = index & 8 ? 3.1 : 2.3;
+      ctx.beginPath(); ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = index & 8 ? "rgba(216,255,104,.95)" : "rgba(157,247,233,.85)";
+      ctx.shadowColor = index & 8 ? "#d8ff68" : "#69f0d4";
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
   function draw() {
     ctx.clearRect(0, 0, width, height);
     stars.forEach(star => {
@@ -123,6 +195,8 @@
       ctx.fillStyle = `rgba(205,224,218,${star.a})`; ctx.fill();
     });
 
+    ctx.save();
+    if (width < 900) ctx.globalAlpha = .37;
     if (!dragging && !reducedMotion) targetY += .0017;
     rotationX += (targetX - rotationX) * .055;
     rotationY += (targetY - rotationY) * .055;
@@ -165,6 +239,8 @@
     ctx.fillStyle = gradient; ctx.fillRect(0, 0, width, height);
     ctx.beginPath(); ctx.arc(center.x, center.y, 18 + Math.sin(frame * .025) * 3, 0, Math.PI * 2);
     ctx.strokeStyle = "rgba(216,255,104,.28)"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.restore();
+    drawHypercube();
     frame++;
     if (!reducedMotion) requestAnimationFrame(draw);
   }
@@ -190,7 +266,14 @@
   canvas.addEventListener("pointermove", pointerMove);
   canvas.addEventListener("pointerup", pointerUp);
   canvas.addEventListener("pointercancel", pointerUp);
+  dimensionSlider?.addEventListener("input", event => {
+    dimensionTarget = Number(event.target.value) / 100;
+    dimensionValue.textContent = String(event.target.value).padStart(2, "0");
+    event.target.style.setProperty("--dimension-progress", `${event.target.value}%`);
+    if (reducedMotion) draw();
+  });
   window.addEventListener("resize", resize, { passive: true });
+  document.fonts?.ready.then(resize);
   window.addEventListener("scroll", () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const progress = max > 0 ? window.scrollY / max : 0;
