@@ -60,7 +60,7 @@
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const stageRect = stage?.getBoundingClientRect();
-    centerX = stageRect ? stageRect.left - rect.left + stageRect.width / 2 : width * .72;
+    centerX = stageRect ? stageRect.left - rect.left + stageRect.width / 2 : width * .5;
     centerY = stageRect ? stageRect.top - rect.top + stageRect.height / 2 : height * .46;
   }
 
@@ -76,7 +76,7 @@
 
   function project(point) {
     const mobile = width < 900;
-    const scale = Math.min(mobile ? width * .39 : width * .21, mobile ? 176 : height * .25);
+    const scale = Math.min(mobile ? width * .46 : width * .29, mobile ? 184 : height * .35);
     const perspective = 2.7 / (3.45 - point.z);
     return {
       x: centerX + point.x * scale * perspective,
@@ -354,4 +354,93 @@
   document.getElementById("year").textContent = new Date().getFullYear();
   resize();
   draw();
+
+  // ── Page loader ──────────────────────────────────────────
+  const loader = document.querySelector(".page-loader");
+  if (loader) {
+    window.addEventListener("load", () => {
+      window.setTimeout(() => loader.classList.add("done"), 750);
+    });
+    window.setTimeout(() => loader.classList.add("done"), 2200);
+  }
+
+  // ── Typewriter morphing text ──────────────────────────────
+  const typewriterEl = document.querySelector(".typewriter");
+  if (typewriterEl && !reducedMotion) {
+    const words = JSON.parse(typewriterEl.dataset.words || '["reason."]');
+    const cursor = document.createElement("span");
+    cursor.className = "typewriter-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    typewriterEl.insertAdjacentElement("afterend", cursor);
+    let wordIndex = 0;
+    let charIndex = words[0].length;
+    let deleting = false;
+    let paused = false;
+
+    function typeStep() {
+      const current = words[wordIndex];
+      if (paused) {
+        paused = false;
+        window.setTimeout(typeStep, 1600);
+        return;
+      }
+      if (!deleting) {
+        if (charIndex < current.length) {
+          typewriterEl.textContent = current.slice(0, ++charIndex);
+          window.setTimeout(typeStep, 95 + Math.random() * 55);
+        } else {
+          paused = true;
+          deleting = true;
+          window.setTimeout(typeStep, 1600);
+        }
+      } else {
+        if (charIndex > 0) {
+          typewriterEl.textContent = current.slice(0, --charIndex);
+          window.setTimeout(typeStep, 52);
+        } else {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+          window.setTimeout(typeStep, 320);
+        }
+      }
+    }
+    window.setTimeout(typeStep, 2800);
+  }
+
+  // ── Active nav section highlighting ──────────────────────
+  const navLinks = document.querySelectorAll(".nav-links a[href^='#']");
+  const sections = Array.from(navLinks).map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove("nav-active"));
+        const active = document.querySelector(`.nav-links a[href='#${entry.target.id}']`);
+        active?.classList.add("nav-active");
+      }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
+  sections.forEach(section => navObserver.observe(section));
+
+  // ── Timeline draw animation ───────────────────────────────
+  const timeline = document.querySelector(".timeline");
+  if (timeline) {
+    const timelineObserver = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        timeline.classList.add("drawn");
+        timelineObserver.disconnect();
+      }
+    }, { threshold: .08 });
+    timelineObserver.observe(timeline);
+  }
+
+  // ── Back to top button ────────────────────────────────────
+  const backToTop = document.querySelector(".back-to-top");
+  if (backToTop) {
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("visible", window.scrollY > 500);
+    }, { passive: true });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 })();
