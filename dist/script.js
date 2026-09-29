@@ -351,6 +351,106 @@
     architecture?.addEventListener("mouseleave", () => { stack.style.transform = ""; });
   }
 
+  // ── Announcement rail ────────────────────────────────────
+  const signalBar = document.querySelector(".signal-bar");
+  document.querySelector(".signal-bar-close")?.addEventListener("click", () => {
+    document.documentElement.classList.add("bar-dismissed");
+    signalBar?.setAttribute("aria-hidden", "true");
+  });
+
+  // ── Interactive AI Systems Lab ───────────────────────────
+  const labConsole = document.querySelector("[data-lab-console]");
+  const labModes = {
+    reason: {
+      command: "reasoning_agent",
+      overline: "01 / REASON",
+      code: "R-01",
+      accent: "#d8ff68",
+      title: "Plan before acting.",
+      copy: "Decompose complex goals, select tools deliberately, validate intermediate results, and return an answer with a clear evidence trail.",
+      trace: [
+        ["Parse objective and constraints", "done"],
+        ["Generate an executable plan", "done"],
+        ["Evaluate evidence and confidence", "ready"]
+      ]
+    },
+    retrieve: {
+      command: "grounded_retrieval",
+      overline: "02 / RETRIEVE",
+      code: "K-02",
+      accent: "#69f0d4",
+      title: "Ground every answer.",
+      copy: "Search vector and graph knowledge, rerank the strongest evidence, preserve source context, and answer only when the signal is trustworthy.",
+      trace: [
+        ["Route query across knowledge stores", "done"],
+        ["Rerank passages and graph paths", "done"],
+        ["Compose a source-grounded response", "ready"]
+      ]
+    },
+    perceive: {
+      command: "multimodal_pipeline",
+      overline: "03 / PERCEIVE",
+      code: "M-03",
+      accent: "#8a96ff",
+      title: "Read beyond language.",
+      copy: "Combine text, document structure, vision, sentiment, and time-series signals to reveal patterns that a single modality would miss.",
+      trace: [
+        ["Align text, vision, and signal inputs", "done"],
+        ["Extract cross-modal representations", "done"],
+        ["Score patterns against evaluation set", "ready"]
+      ]
+    }
+  };
+
+  function activateLabMode(modeName) {
+    const mode = labModes[modeName];
+    if (!mode || !labConsole) return;
+    labConsole.closest(".capability-lab")?.style.setProperty("--lab-accent", mode.accent);
+    document.querySelectorAll("[data-lab-mode]").forEach(button => {
+      button.setAttribute("aria-selected", String(button.dataset.labMode === modeName));
+    });
+    document.getElementById("lab-command").textContent = mode.command;
+    document.getElementById("lab-overline").textContent = mode.overline;
+    document.getElementById("lab-mode-code").textContent = mode.code;
+    document.getElementById("lab-mode-title").textContent = mode.title;
+    document.getElementById("lab-mode-copy").textContent = mode.copy;
+
+    const output = document.getElementById("lab-output");
+    output.replaceChildren(...mode.trace.map(([label, state], index) => {
+      const line = document.createElement("span");
+      line.className = "trace-enter";
+      line.style.animationDelay = reducedMotion ? "0ms" : `${index * 90}ms`;
+      const number = document.createElement("i");
+      number.textContent = String(index + 1).padStart(2, "0");
+      const textNode = document.createTextNode(label);
+      const status = document.createElement("b");
+      status.textContent = state;
+      line.append(number, textNode, status);
+      return line;
+    }));
+
+    if (!reducedMotion) {
+      ["lab-overline", "lab-mode-title", "lab-mode-copy"].forEach((id, index) => {
+        document.getElementById(id)?.animate([
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(0)" }
+        ], { duration: 420, delay: index * 45, easing: "cubic-bezier(.2,.8,.2,1)" });
+      });
+    }
+  }
+
+  document.querySelectorAll("[data-lab-mode]").forEach(button => {
+    button.addEventListener("click", () => activateLabMode(button.dataset.labMode));
+  });
+
+  if (labConsole && !reducedMotion && window.matchMedia("(hover: hover)").matches) {
+    labConsole.addEventListener("pointermove", event => {
+      const rect = labConsole.getBoundingClientRect();
+      labConsole.style.setProperty("--lx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+      labConsole.style.setProperty("--ly", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+    }, { passive: true });
+  }
+
   document.getElementById("year").textContent = new Date().getFullYear();
   resize();
   draw();

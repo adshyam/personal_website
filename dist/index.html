@@ -38,7 +38,7 @@
     } catch (error) {}
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=20260928c" />
+  <link rel="stylesheet" href="styles.css?v=20260928d" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,6 +46,12 @@
   <!-- Custom cursor glow (desktop only) -->
   <div class="page-loader" aria-hidden="true"><div class="page-loader-bar"></div></div>
   <div class="cursor-glow" aria-hidden="true"></div>
+
+  <aside class="signal-bar" aria-label="Current professional status">
+    <div class="signal-bar-message"><span class="signal-live" aria-hidden="true"></span>Currently building production-grade agentic AI</div>
+    <a href="#contact-title">Available for select collaborations <span aria-hidden="true">↗</span></a>
+    <button class="signal-bar-close" type="button" aria-label="Dismiss announcement">×</button>
+  </aside>
 
   <header class="site-header" id="top">
     <nav class="nav-shell" aria-label="Main navigation">
@@ -59,7 +65,7 @@
       <div class="nav-links">
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
-        <a href="#expertise">Expertise</a>
+        <a href="#lab">AI Lab</a>
         <a href="#research">Research</a>
       </div>
       <div class="nav-actions">
@@ -119,6 +125,56 @@
         </div>
       </div>
     </div>
+
+    <!-- ── Interactive AI Systems Lab ─────────────────── -->
+    <section class="capability-lab" id="lab" aria-labelledby="lab-title">
+      <div class="lab-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="shell lab-heading reveal">
+        <div>
+          <p class="lab-kicker"><span></span>Interactive system / 001</p>
+          <h2 id="lab-title">Intelligence<br/>you can <em>inspect.</em></h2>
+        </div>
+        <p>Explore how I approach modern AI systems: deliberate reasoning, grounded retrieval, multimodal perception, and measurable outputs.</p>
+      </div>
+
+      <div class="lab-console shell reveal" data-lab-console>
+        <div class="lab-terminal" aria-live="polite">
+          <div class="terminal-bar">
+            <span class="terminal-brand"><i></i> SHYAM.AI / SYSTEM LAB</span>
+            <span class="terminal-state">LIVE SESSION</span>
+          </div>
+          <div class="terminal-screen">
+            <p class="terminal-command"><span>›</span> run <strong id="lab-command">reasoning_agent</strong></p>
+            <div class="terminal-copy">
+              <span class="terminal-overline" id="lab-overline">01 / REASON</span>
+              <h3 id="lab-mode-title">Plan before acting.</h3>
+              <p id="lab-mode-copy">Decompose complex goals, select tools deliberately, validate intermediate results, and return an answer with a clear evidence trail.</p>
+            </div>
+            <div class="terminal-output" id="lab-output" aria-label="System execution trace">
+              <span><i>01</i> Parse objective and constraints <b>done</b></span>
+              <span><i>02</i> Generate an executable plan <b>done</b></span>
+              <span><i>03</i> Evaluate evidence and confidence <b>ready</b></span>
+            </div>
+          </div>
+          <div class="terminal-footer"><span>Traceable by design</span><span>Latency 0.42s</span><span>Confidence 96%</span></div>
+        </div>
+
+        <div class="lab-controller">
+          <div class="controller-meta"><span>INTELLIGENCE MODE</span><strong id="lab-mode-code">R-01</strong></div>
+          <div class="controller-dial" aria-hidden="true">
+            <div class="dial-orbit dial-orbit-a"></div>
+            <div class="dial-orbit dial-orbit-b"></div>
+            <div class="dial-core"><span>AI</span><small>online</small></div>
+          </div>
+          <div class="lab-mode-tabs" role="tablist" aria-label="AI system capability">
+            <button type="button" role="tab" aria-selected="true" data-lab-mode="reason"><span>01</span>Reason</button>
+            <button type="button" role="tab" aria-selected="false" data-lab-mode="retrieve"><span>02</span>Retrieve</button>
+            <button type="button" role="tab" aria-selected="false" data-lab-mode="perceive"><span>03</span>Perceive</button>
+          </div>
+          <p class="controller-note"><i></i> Select a mode to inspect the system</p>
+        </div>
+      </div>
+    </section>
 
     <!-- ── Profile / Manifesto ───────────────────────── -->
     <section class="manifesto section reveal" aria-labelledby="about-title">
@@ -452,6 +508,6 @@
     <div class="shell"><span>© <span id="year"></span> Shyam Adhikari</span><span>Designed around intelligence, clarity, and motion.</span><a href="#top">Back to top ↑</a></div>
   </footer>
 
-  <script src="script.js?v=20260928c" defer></script>
+  <script src="script.js?v=20260928d" defer></script>
 </body>
 </html>
