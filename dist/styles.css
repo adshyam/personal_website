@@ -9,9 +9,9 @@
   --acid: #d8ff68;
   --aqua: #69f0d4;
   --blue: #7b8cff;
-  /* Space Grotesk loaded from Google Fonts — modern geometric display */
+  /* Space Grotesk loaded from Google Fonts: modern geometric display */
   --display: "Space Grotesk", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
-  /* Inter loaded from Google Fonts — clean body text */
+  /* Inter loaded from Google Fonts: clean body text */
   --body: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
   --shell: min(1220px, calc(100vw - 64px));
 }
@@ -740,7 +740,7 @@ html[data-theme="light"] .contact{background:#d0f65c;color:#07100d}html[data-the
 }
 
 /* ================================================================
-   CINEMATIC EDITORIAL REDESIGN — 2026
+   CINEMATIC EDITORIAL REDESIGN, 2026
    ================================================================ */
 
 /* Quiet chrome keeps attention on the work. */
@@ -1070,7 +1070,7 @@ html[data-theme="light"] .about-card { color: #f4f5ed; }
 }
 
 /* ================================================================
-   PRODUCT-LIKE INTERACTION LAYER — inspired by modern AI interfaces
+   PRODUCT-LIKE INTERACTION LAYER, inspired by modern AI interfaces
    ================================================================ */
 
 /* Live announcement rail */
