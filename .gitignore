@@ -1,0 +1,19 @@
+# macOS & OS artifacts
+.DS_Store
+Thumbs.db
+
+# Local scratch, notebooks & unrelated media folders
+shorts_tom_holland/
+*.ipynb
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+
+# Editor / local hosting config
+.vscode/
+.idea/
+.openai/

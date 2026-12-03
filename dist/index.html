@@ -3,32 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Shyam Adhikari is a Senior AI Engineer building production-grade agentic AI, RAG, computer vision, and multimodal systems." />
+  <meta name="description" content="Shyam Adhikari is a Senior AI & Machine Learning Engineer and Python Architect with 9+ years of experience, BS in Applied Mathematics, MS in Applied AI, and PhD in Computer Science (AI)." />
   <meta name="author" content="Shyam Adhikari" />
   <meta name="theme-color" content="#07090f" />
   <meta name="robots" content="index, follow" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Shyam Adhikari | Senior AI Engineer" />
-  <meta property="og:description" content="Building AI that can reason. And be trusted. Senior AI Engineer with 9+ years turning advanced research into dependable agentic, retrieval, and multimodal systems." />
-  <meta property="og:url" content="https://shyam-adhikari-ai.shyam1.chatgpt.site/" />
-  <meta property="og:image" content="https://shyam-adhikari-ai.shyam1.chatgpt.site/assets/shyam-adhikari-portrait.png" />
+  <meta property="og:title" content="Shyam Adhikari | Senior AI/ML &amp; Python Engineer · PhD CS (AI)" />
+  <meta property="og:description" content="9+ years shipping production Python, Agentic AI, RAG, Deep Learning, and Computer Vision. BS Applied Math · MS Applied AI · PhD Computer Science (AI)." />
+  <meta property="og:url" content="https://adshyam.github.io/" />
+  <meta property="og:image" content="https://adshyam.github.io/assets/shyam-adhikari-portrait.png" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Shyam Adhikari | Senior AI Engineer" />
-  <meta name="twitter:description" content="Building AI that can reason. And be trusted." />
-  <meta name="twitter:image" content="https://shyam-adhikari-ai.shyam1.chatgpt.site/assets/shyam-adhikari-portrait.png" />
+  <meta name="twitter:title" content="Shyam Adhikari | Senior AI/ML &amp; Python Engineer" />
+  <meta name="twitter:description" content="9+ years building production Python, Agentic AI, RAG, and Multimodal ML systems. PhD CS (AI) · MS Applied AI · BS Applied Math." />
+  <meta name="twitter:image" content="https://adshyam.github.io/assets/shyam-adhikari-portrait.png" />
 
-  <title>Shyam Adhikari | Senior AI Engineer</title>
+  <title>Shyam Adhikari | Senior AI/ML &amp; Python Engineer</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
-  <!-- Web Fonts: Space Grotesk (display) + Inter (body) -->
+  <!-- Web Fonts: Space Grotesk (display) + Inter (body) + JetBrains Mono (Python code) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
 
-  <!-- Preload critical image for faster LCP -->
+  <!-- Preload portrait for fast rendering -->
   <link rel="preload" as="image" href="assets/shyam-adhikari-portrait.webp" type="image/webp" />
 
   <script>
@@ -38,259 +38,509 @@
     } catch (error) {}
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=20260928d" />
+  <link rel="stylesheet" href="styles.css?v=20261203b" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Custom cursor glow (desktop only) -->
+  <!-- Page progress & subtle desktop cursor glow -->
   <div class="page-loader" aria-hidden="true"><div class="page-loader-bar"></div></div>
   <div class="cursor-glow" aria-hidden="true"></div>
 
+  <!-- Top credential announcement rail -->
   <aside class="signal-bar" aria-label="Current professional status">
-    <div class="signal-bar-message"><span class="signal-live" aria-hidden="true"></span>Currently building production-grade agentic AI</div>
-    <a href="#contact-title">Available for select collaborations <span aria-hidden="true">↗</span></a>
+    <div class="signal-bar-message">
+      <span class="signal-live" aria-hidden="true"></span>
+      <span>9+ Years Python &amp; AI/ML · PhD CS (AI) · MS Applied AI · BS Applied Math</span>
+    </div>
+    <a href="#contact-title">Open to Senior / Staff AI &amp; ML Roles <span aria-hidden="true">↗</span></a>
     <button class="signal-bar-close" type="button" aria-label="Dismiss announcement">×</button>
   </aside>
 
+  <!-- Primary sticky navigation -->
   <header class="site-header" id="top">
     <nav class="nav-shell" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="Shyam Adhikari, home">
         <span class="brand-mark">SA</span>
-        <span class="brand-copy">Shyam Adhikari<small>Senior AI Engineer</small></span>
+        <span class="brand-copy">Shyam Adhikari<small>Senior AI/ML &amp; Python Engineer</small></span>
         <span class="status-badge" aria-label="Currently available for opportunities">
           <span class="status-dot" aria-hidden="true"></span>Available
         </span>
       </a>
-      <div class="nav-links">
+
+      <div class="nav-links" id="nav-links">
+        <a href="#lab">Python AI Lab</a>
         <a href="#work">Work</a>
+        <a href="#expertise">Expertise</a>
         <a href="#experience">Experience</a>
-        <a href="#lab">AI Lab</a>
+        <a href="#education">Credentials</a>
         <a href="#research">Research</a>
       </div>
+
       <div class="nav-actions">
+        <button class="nav-brief-btn" type="button" data-open-brief aria-haspopup="dialog">
+          <span class="brief-dot" aria-hidden="true"></span>Recruiter Brief
+        </button>
         <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Switch color theme">
           <span class="theme-sun" aria-hidden="true">☀</span><span class="theme-moon" aria-hidden="true">◐</span>
         </button>
         <a class="nav-contact" href="mailto:shyamadhikari202@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
+        <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
       </div>
       <span class="scroll-progress" aria-hidden="true"></span>
     </nav>
   </header>
 
+  <!-- Mobile navigation drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-inner">
+      <a href="#lab">Python AI Lab</a>
+      <a href="#work">Selected Work</a>
+      <a href="#expertise">Python &amp; AI Expertise</a>
+      <a href="#experience">9+ Years Experience</a>
+      <a href="#education">Academic Credentials</a>
+      <a href="#research">Doctoral Research</a>
+      <div class="mobile-drawer-actions">
+        <button class="button button-secondary" type="button" data-open-brief>Quick Recruiter Brief</button>
+        <a class="button button-primary" href="assets/Shyam_Adhikari_Sr_AI_Engineer.pdf" download>Download Resume ↗</a>
+        <a class="button button-ghost" href="mailto:shyamadhikari202@gmail.com">shyamadhikari202@gmail.com ↗</a>
+      </div>
+    </div>
+  </div>
+
   <main id="main">
 
-    <!-- ── Hero ─────────────────────────────────────────── -->
+    <!-- ── Hero: 5-Second Recruiter Impact Stage ─────────────────────── -->
     <section class="hero" aria-labelledby="hero-title">
       <canvas id="neural-field" aria-hidden="true"></canvas>
       <div class="hero-noise" aria-hidden="true"></div>
-      <div class="hero-cinematic">
-        <p class="eyebrow hero-eyebrow"><span></span>PhD · Senior AI Engineer · 9+ years</p>
-        <h1 id="hero-title" class="hero-title-giant">
-          <span class="ht-line">Building AI</span>
-          <span class="ht-line ht-line-em">that can <em><span class="typewriter" data-words='["reason.","adapt.","learn.","scale.","reason."]'>reason.</span></em></span>
-          <span class="ht-line ht-line-light">And be trusted.</span>
-        </h1>
-        <p class="hero-intro hero-intro-center">I'm Shyam Adhikari, turning advanced research into dependable agentic, retrieval, and multimodal systems.</p>
-        <div class="hero-actions hero-actions-center">
-          <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
-          <a class="button button-secondary" href="assets/Shyam_Adhikari_Sr_AI_Engineer.pdf" download>Download resume <span aria-hidden="true">↗</span></a>
+
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">
+            <span></span>Senior AI / ML Engineer · Python Architect · 9+ Years
+          </p>
+
+          <h1 id="hero-title" class="hero-title">
+            <span class="ht-line">Building AI</span>
+            <span class="ht-line ht-line-em">that can <em><span class="typewriter" data-words='["reason.","scale.","predict.","deliver.","reason."]'>reason.</span></em></span>
+            <span class="ht-line ht-line-light">In production Python.</span>
+          </h1>
+
+          <p class="hero-intro">
+            I'm <strong>Shyam Adhikari</strong>, pairing rigorous mathematical foundations with <strong>9+ years of hands-on Python &amp; AI/ML engineering</strong> to ship trustworthy agentic workflows, hybrid RAG, computer vision, and deep learning systems at enterprise scale.
+          </p>
+
+          <!-- Academic Pedigree Ribbon right above the fold -->
+          <div class="hero-degrees" aria-label="Academic qualifications">
+            <a class="degree-pill degree-pill-phd" href="#education">
+              <b>PhD</b>
+              <span>Computer Science (AI) · USM</span>
+            </a>
+            <a class="degree-pill" href="#education">
+              <b>M.S.</b>
+              <span>Applied AI · USD</span>
+            </a>
+            <a class="degree-pill" href="#education">
+              <b>B.S.</b>
+              <span>Applied Math · UNM</span>
+            </a>
+          </div>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#lab">Inspect Python AI Lab <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="assets/Shyam_Adhikari_Sr_AI_Engineer.pdf" download>Download Resume <span aria-hidden="true">↗</span></a>
+            <button class="button button-ghost" type="button" data-open-brief>60-Sec Recruiter Brief <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <!-- Live Python & AI Identity Card (Floating Command Deck) -->
+        <div class="hero-showcase" data-tilt>
+          <div class="hero-code-card">
+            <div class="code-window-bar">
+              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="code-filename">shyam_ai_profile.py</span>
+              <span class="code-badge">PYTHON 3.12 · READY</span>
+            </div>
+
+            <pre class="hero-code-block" aria-label="Python profile summary"><code><span class="tok-dec">@production_ready</span>(years=<span class="tok-num">9</span>, clouds=(<span class="tok-str">"Azure"</span>, <span class="tok-str">"GCP"</span>, <span class="tok-str">"AWS"</span>))
+<span class="tok-kw">class</span> <span class="tok-cls">ShyamAdhikari</span>(SeniorAIMLEngineer):
+    <span class="tok-var">degrees</span> = (
+        <span class="tok-str">"PhD Computer Science (AI)"</span>,
+        <span class="tok-str">"MS Applied Artificial Intelligence"</span>,
+        <span class="tok-str">"BS Applied Mathematics"</span>,
+    )
+    <span class="tok-var">python_stack</span> = [
+        <span class="tok-str">"PyTorch"</span>, <span class="tok-str">"TensorFlow"</span>, <span class="tok-str">"LangGraph"</span>, <span class="tok-str">"Scikit-Learn"</span>,
+    ]
+    <span class="tok-var">impact</span> = {
+        <span class="tok-str">"doc_ai_accuracy"</span>: <span class="tok-str">"70% -&gt; 94%"</span>,
+        <span class="tok-str">"vector_footprint"</span>: <span class="tok-str">"-50% (LeaNN)"</span>,
+        <span class="tok-str">"enterprise"</span>: <span class="tok-str">"Banking · Health · Telecom"</span>,
+    }</code></pre>
+
+            <div class="hero-code-footer">
+              <div class="hero-mini-profile">
+                <picture>
+                  <source srcset="assets/shyam-adhikari-portrait.webp" type="image/webp" />
+                  <img src="assets/shyam-adhikari-portrait.png" alt="Shyam Adhikari" width="44" height="44" />
+                </picture>
+                <div>
+                  <strong>Shyam Adhikari</strong>
+                  <span>Globant · USM PhD Researcher</span>
+                </div>
+              </div>
+              <a class="hero-code-cta" href="#work">7 Production Systems ↗</a>
+            </div>
+          </div>
+
+          <div class="hero-stack-strip" aria-label="Core Python and AI technologies">
+            <span>Python</span>
+            <span>LangGraph</span>
+            <span>PyTorch</span>
+            <span>TensorFlow</span>
+            <span>RAG &amp; Neo4j</span>
+            <span>Computer Vision</span>
+            <span>SQL &amp; PySpark</span>
+            <span>MLOps</span>
+          </div>
         </div>
       </div>
+
+      <!-- Above-the-fold Career Highlights Strip -->
       <div class="hero-metrics-cinematic" aria-label="Career highlights">
-        <div><strong data-count="9" data-suffix="+">9+</strong><span>years in AI &amp; ML</span></div>
-        <div><strong data-count="50" data-suffix="%">50%</strong><span>less vector storage</span></div>
-        <div><strong data-count="94" data-suffix="%">94%</strong><span>document extraction accuracy</span></div>
-        <div><strong data-count="3" data-suffix="">3</strong><span>cloud ecosystems</span></div>
+        <div>
+          <strong data-count="9" data-suffix="+">9+</strong>
+          <span>Years in Python &amp; AI/ML</span>
+        </div>
+        <div>
+          <strong data-count="3" data-suffix=" Degrees">3 Degrees</strong>
+          <span>BS Math · MS AI · PhD CS</span>
+        </div>
+        <div>
+          <strong data-count="94" data-suffix="%">94%</strong>
+          <span>Doc AI Accuracy (up from 70%)</span>
+        </div>
+        <div>
+          <strong data-count="50" data-prefix="-" data-suffix="%">-50%</strong>
+          <span>Vector Storage (LeaNN RAG)</span>
+        </div>
       </div>
-      <div class="scroll-cue" aria-hidden="true"><span class="scroll-cue-line"></span></div>
     </section>
 
-    <!-- ── Trust bar ──────────────────────────────────── -->
-    <div class="trust-bar" aria-label="Companies previously worked with">
+    <!-- ── Enterprise Trust Bar ──────────────────────────────────────── -->
+    <div class="trust-bar" aria-label="Organizations worked with">
       <div class="trust-bar-inner shell">
-        <span class="trust-label">Previously at</span>
+        <span class="trust-label">Proven across enterprise &amp; research</span>
         <div class="trust-logos">
           <span>Globant</span>
-          <span class="trust-sep">·</span>
+          <span class="trust-sep">◆</span>
           <span>HTC Global Services</span>
-          <span class="trust-sep">·</span>
+          <span class="trust-sep">◆</span>
           <span>Cardinal Health</span>
-          <span class="trust-sep">·</span>
+          <span class="trust-sep">◆</span>
           <span>Verizon</span>
-          <span class="trust-sep">·</span>
+          <span class="trust-sep">◆</span>
           <span>Capital One</span>
-          <span class="trust-sep">·</span>
+          <span class="trust-sep">◆</span>
           <span>Harvard in Tech</span>
+          <span class="trust-sep">◆</span>
+          <span>USM AI Lab</span>
         </div>
       </div>
     </div>
 
-    <!-- ── Interactive AI Systems Lab ─────────────────── -->
+    <!-- ── Interactive Python & AI/ML Systems Workbench ──────────────── -->
     <section class="capability-lab" id="lab" aria-labelledby="lab-title">
       <div class="lab-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="shell lab-heading reveal">
         <div>
-          <p class="lab-kicker"><span></span>Interactive system / 001</p>
-          <h2 id="lab-title">Intelligence<br/>you can <em>inspect.</em></h2>
+          <p class="lab-kicker"><span></span>Interactive Python &amp; AI/ML Workbench / 001</p>
+          <h2 id="lab-title">Real Python.<br/><em>Inspectable</em> AI.</h2>
         </div>
-        <p>Explore how I approach modern AI systems: deliberate reasoning, grounded retrieval, multimodal perception, and measurable outputs.</p>
+        <p>Switch between four core production architectures I engineer in Python: multi-agent orchestration, hybrid vector/graph RAG, deep learning vision, and multimodal quant ML. Click <strong>Run trace</strong> to simulate execution.</p>
       </div>
 
       <div class="lab-console shell reveal" data-lab-console>
+        <!-- Left: Live Python IDE + Execution Trace -->
         <div class="lab-terminal" aria-live="polite">
           <div class="terminal-bar">
-            <span class="terminal-brand"><i></i> SHYAM.AI / SYSTEM LAB</span>
-            <span class="terminal-state">LIVE SESSION</span>
+            <div class="terminal-brand">
+              <i></i>
+              <span id="lab-filename">agent_orchestrator.py</span>
+              <span class="terminal-lang">PYTHON 3.12</span>
+            </div>
+            <div class="terminal-bar-actions">
+              <button class="terminal-action-btn" type="button" id="lab-copy-btn" aria-label="Copy Python code">Copy</button>
+              <button class="terminal-run-btn" type="button" id="lab-run-btn">▶ Run trace</button>
+            </div>
           </div>
+
           <div class="terminal-screen">
-            <p class="terminal-command"><span>›</span> run <strong id="lab-command">reasoning_agent</strong></p>
-            <div class="terminal-copy">
-              <span class="terminal-overline" id="lab-overline">01 / REASON</span>
-              <h3 id="lab-mode-title">Plan before acting.</h3>
-              <p id="lab-mode-copy">Decompose complex goals, select tools deliberately, validate intermediate results, and return an answer with a clear evidence trail.</p>
+            <div class="terminal-header-meta">
+              <span class="terminal-overline" id="lab-overline">01 / AGENTIC PYTHON</span>
+              <span class="terminal-command"><span>›</span> python -m <strong id="lab-command">agents.banking_graph</strong></span>
             </div>
-            <div class="terminal-output" id="lab-output" aria-label="System execution trace">
-              <span><i>01</i> Parse objective and constraints <b>done</b></span>
-              <span><i>02</i> Generate an executable plan <b>done</b></span>
-              <span><i>03</i> Evaluate evidence and confidence <b>ready</b></span>
+
+            <div class="terminal-code-wrap">
+              <pre class="lab-code" id="lab-code"><code></code></pre>
             </div>
+
+            <div class="terminal-trace-header">
+              <span>EXECUTION TRACE</span>
+              <span class="trace-status-pill" id="lab-trace-status">VERIFIED</span>
+            </div>
+            <div class="terminal-output" id="lab-output" aria-label="System execution trace"></div>
           </div>
-          <div class="terminal-footer"><span>Traceable by design</span><span>Latency 0.42s</span><span>Confidence 96%</span></div>
+
+          <div class="terminal-footer">
+            <span id="lab-footer-left">LangGraph · Pydantic · Langfuse</span>
+            <span id="lab-footer-mid">Latency 0.42s</span>
+            <span id="lab-footer-right">Eval Score 96.4%</span>
+          </div>
         </div>
 
+        <!-- Right: High-Contrast Engineering Controller & Benchmarks -->
         <div class="lab-controller">
-          <div class="controller-meta"><span>INTELLIGENCE MODE</span><strong id="lab-mode-code">R-01</strong></div>
-          <div class="controller-dial" aria-hidden="true">
-            <div class="dial-orbit dial-orbit-a"></div>
-            <div class="dial-orbit dial-orbit-b"></div>
-            <div class="dial-core"><span>AI</span><small>online</small></div>
+          <div class="controller-meta">
+            <span>SYSTEM ARCHITECTURE</span>
+            <strong id="lab-mode-code">PY-01</strong>
           </div>
-          <div class="lab-mode-tabs" role="tablist" aria-label="AI system capability">
-            <button type="button" role="tab" aria-selected="true" data-lab-mode="reason"><span>01</span>Reason</button>
-            <button type="button" role="tab" aria-selected="false" data-lab-mode="retrieve"><span>02</span>Retrieve</button>
-            <button type="button" role="tab" aria-selected="false" data-lab-mode="perceive"><span>03</span>Perceive</button>
+
+          <div class="controller-summary">
+            <h3 id="lab-mode-title">Deterministic multi-agent workflows.</h3>
+            <p id="lab-mode-copy">Typed Python state graphs with LangGraph, Pydantic schema validation, iterative SQL/tool self-correction, and Langfuse observability.</p>
           </div>
-          <p class="controller-note"><i></i> Select a mode to inspect the system</p>
+
+          <!-- Visual Benchmark & Signal Meter -->
+          <div class="controller-telemetry" id="lab-telemetry" aria-label="Architecture performance telemetry">
+            <div class="telemetry-visual">
+              <div class="controller-dial" aria-hidden="true">
+                <div class="dial-orbit dial-orbit-a"></div>
+                <div class="dial-orbit dial-orbit-b"></div>
+                <div class="dial-core">
+                  <span id="lab-dial-value">96%</span>
+                  <small id="lab-dial-label">eval pass</small>
+                </div>
+              </div>
+              <div class="telemetry-bars" id="lab-bars"></div>
+            </div>
+          </div>
+
+          <!-- 4 Interactive Mode Tabs -->
+          <div class="lab-mode-tabs" role="tablist" aria-label="Python and AI/ML capability">
+            <button type="button" role="tab" aria-selected="true" data-lab-mode="agentic">
+              <span>01</span>
+              <strong>Agentic AI</strong>
+              <small>LangGraph · Python</small>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-lab-mode="retrieval">
+              <span>02</span>
+              <strong>RAG &amp; Graph</strong>
+              <small>LeaNN · Neo4j</small>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-lab-mode="vision">
+              <span>03</span>
+              <strong>Vision &amp; DL</strong>
+              <small>PyTorch · DocAI</small>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-lab-mode="quant">
+              <span>04</span>
+              <strong>Quant Finance</strong>
+              <small>PhD · FinBERT · CV</small>
+            </button>
+          </div>
+
+          <p class="controller-note"><i></i> Select any architecture or click "Run trace" to inspect live Python execution</p>
         </div>
       </div>
     </section>
 
-    <!-- ── Profile / Manifesto ───────────────────────── -->
-    <section class="manifesto section reveal" aria-labelledby="about-title">
-      <div class="manifesto-intro shell">
+    <!-- ── Profile, Portrait & 4-Layer Architecture ─────────────────── -->
+    <section class="manifesto section" id="about" aria-labelledby="about-title">
+      <div class="manifesto-intro shell reveal">
         <div class="section-index">01 / Profile</div>
         <div class="manifesto-grid">
-          <h2 id="about-title" class="editorial-h2">Engineering intelligence<br/>from prototype<br/>to production.</h2>
+          <h2 id="about-title" class="editorial-h2">Mathematics at the core.<br/>Production Python<br/>at scale.</h2>
           <div class="manifesto-copy">
-            <p>I build end-to-end AI systems where models, data, retrieval, evaluation, and platform engineering work as one. My work spans multi-agent orchestration, knowledge graphs, computer vision, document intelligence, and predictive modeling.</p>
-            <p>Today, I focus on dependable agentic experiences grounded in strong validation, observability, and production-ready infrastructure.</p>
+            <p>Many engineers know frameworks; fewer combine a <strong>Bachelor's in Applied Mathematics</strong>, a <strong>Master's in Applied AI</strong>, and ongoing <strong>PhD research in Computer Science</strong> with <strong>9+ years of shipping enterprise Python systems</strong>.</p>
+            <p>From classical statistical modeling and deep neural networks to multi-agent LangGraph pipelines, knowledge graphs, and multi-cloud Kubernetes deployments, I own the entire lifecycle from math derivation to monitored production APIs.</p>
           </div>
         </div>
       </div>
+
       <article class="about-card reveal">
         <figure class="about-portrait">
-          <span class="about-orbit about-orbit-one" aria-hidden="true"></span>
-          <span class="about-orbit about-orbit-two" aria-hidden="true"></span>
           <div class="about-portrait-frame">
             <picture>
               <source srcset="assets/shyam-adhikari-portrait.webp" type="image/webp" />
-              <img src="assets/shyam-adhikari-portrait.png" alt="Portrait of Shyam Adhikari" width="900" height="900" loading="eager" fetchpriority="high" />
+              <img src="assets/shyam-adhikari-portrait.png" alt="Portrait of Shyam Adhikari, Senior AI Engineer" width="900" height="900" loading="eager" fetchpriority="high" />
             </picture>
-            <span class="about-grid" aria-hidden="true"></span>
-            <span class="about-scan" aria-hidden="true"></span>
-            <span class="about-corner about-corner-top" aria-hidden="true"></span>
-            <span class="about-corner about-corner-bottom" aria-hidden="true"></span>
           </div>
-          <figcaption><span>Profile signal</span><strong>Available for meaningful AI challenges</strong></figcaption>
+          <figcaption>
+            <span>Senior AI / ML &amp; Python Engineer</span>
+            <strong>PhD CS (AI) · MS Applied AI · BS Applied Math</strong>
+          </figcaption>
         </figure>
+
         <div class="about-card-copy">
-          <p class="about-label">About me</p>
-          <h3>Building AI people can trust, test, and put to work.</h3>
-          <p>I'm Shyam Adhikari, a Senior AI Engineer and PhD researcher who turns complex AI ideas into practical systems. I build agentic workflows, retrieval systems, and multimodal products that teams can evaluate, trust, and scale.</p>
-          <div class="about-tags" aria-label="Professional focus"><span>Agentic AI</span><span>Applied research</span><span>Production systems</span></div>
+          <p class="about-label">Why hiring teams trust my work</p>
+          <h3>From equations and research papers to reliable Python systems.</h3>
+          <p>I build AI that engineering teams can unit-test, benchmark, observe, and deploy with confidence. Whether architecting multi-agent banking workflows at Globant, slashing vector memory by 50% with LeaNN, or pushing medical OCR accuracy from 70% to 94% on GCP, my focus is measurable real-world impact.</p>
+          <div class="about-tags" aria-label="Core pillars">
+            <span>9+ Years Python</span>
+            <span>Agentic AI &amp; RAG</span>
+            <span>PyTorch &amp; TensorFlow</span>
+            <span>Applied Math &amp; PhD Rigor</span>
+            <span>Azure · GCP · AWS</span>
+          </div>
         </div>
       </article>
+
+      <!-- Interactive 4-Layer Full-Stack AI Architecture -->
       <div class="architecture-stage shell reveal" data-depth-scene>
         <div class="architecture-copy">
-          <span>System architecture</span>
-          <strong>One intelligence stack.<br/>Four connected layers.</strong>
-          <p>Every layer is designed to be testable, observable, and ready to scale.</p>
+          <span>Full-stack AI architecture</span>
+          <strong>One Python stack.<br/>Four connected layers.</strong>
+          <p>Hover or select any layer to inspect the exact Python frameworks and infrastructure I use in production.</p>
+          <div class="arch-callout" id="arch-callout">
+            <span class="arch-callout-tag">LAYER 04 · ACTIVE</span>
+            <strong id="arch-callout-title">Agent Orchestration &amp; Evaluation</strong>
+            <p id="arch-callout-desc">Multi-agent Python state machines with LangGraph, Pydantic contracts, tool routing, automated unit/E2E benchmarks, and Langfuse tracing.</p>
+          </div>
         </div>
+
         <div class="stack-scene" aria-label="AI system architecture with four connected layers">
-          <div class="stack-layer stack-agent"><span>04</span><strong>Agent orchestration</strong><small>LangGraph · evaluation · tools</small></div>
-          <div class="stack-layer stack-knowledge"><span>03</span><strong>Knowledge &amp; retrieval</strong><small>RAG · graphs · vector search</small></div>
-          <div class="stack-layer stack-model"><span>02</span><strong>Models &amp; intelligence</strong><small>LLMs · NLP · vision · forecasting</small></div>
-          <div class="stack-layer stack-cloud"><span>01</span><strong>Cloud platform</strong><small>Azure · GCP · AWS · Kubernetes</small></div>
-          <div class="stack-beam"></div>
+          <button type="button" class="stack-layer stack-agent is-active" data-arch-layer="04">
+            <span>04</span>
+            <strong>Agent Orchestration</strong>
+            <small>Python · LangGraph · Pydantic · Langfuse</small>
+          </button>
+          <button type="button" class="stack-layer stack-knowledge" data-arch-layer="03">
+            <span>03</span>
+            <strong>Knowledge &amp; Retrieval</strong>
+            <small>Neo4j · GLiNER · LeaNN · FAISS · Redis</small>
+          </button>
+          <button type="button" class="stack-layer stack-model" data-arch-layer="02">
+            <span>02</span>
+            <strong>Models &amp; Deep Learning</strong>
+            <small>PyTorch · TensorFlow · BERT · OpenCV · XGBoost</small>
+          </button>
+          <button type="button" class="stack-layer stack-cloud" data-arch-layer="01">
+            <span>01</span>
+            <strong>Cloud &amp; MLOps Platform</strong>
+            <small>Azure · GCP · AWS · Docker · K8s · Airflow</small>
+          </button>
+          <div class="stack-beam" aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
-    <!-- ── Selected Work ─────────────────────────────── -->
+    <!-- ── Selected Work: Production Case Studies ────────────────────── -->
     <section class="work section full-bleed" id="work" aria-labelledby="work-title">
       <div class="shell">
         <div class="section-heading reveal">
           <div>
             <div class="section-index">02 / Selected work</div>
-            <h2 id="work-title" class="editorial-h2">Systems built<br/>for the real world.</h2>
+            <h2 id="work-title" class="editorial-h2">Production systems<br/>with measurable proof.</h2>
           </div>
-          <p>Four examples from banking, enterprise search, retrieval infrastructure, and multimodal research.</p>
+          <p>Flagship Python and AI/ML architectures shipped across enterprise banking, healthcare, retail, retrieval infrastructure, and doctoral research.</p>
         </div>
 
         <div class="project-grid">
+          <!-- Case Study 01 -->
           <article class="project-card project-card-featured reveal" data-tilt>
             <div class="project-visual agent-visual" aria-hidden="true">
-              <div class="agent-core">LLM</div>
-              <span class="orbit orbit-one"><i>Fit</i><i>Delta</i></span>
-              <span class="orbit orbit-two"><i>API</i><i>RAG</i></span>
+              <div class="visual-impact-badge">Production Multi-Agent · Banking Core</div>
+              <div class="agent-core">PY<small>GRAPH</small></div>
+              <span class="orbit orbit-one">
+                <i class="orbit-node"><span>Fit</span></i>
+                <i class="orbit-node"><span>Delta</span></i>
+              </span>
+              <span class="orbit orbit-two">
+                <i class="orbit-node"><span>API</span></i>
+                <i class="orbit-node"><span>RAG</span></i>
+              </span>
               <span class="pulse-ring"></span>
             </div>
             <div class="project-number">01</div>
             <div class="project-content">
               <p class="project-kicker">Globant · Temenos Intelligent Core</p>
               <h3>Agentic banking workflows</h3>
-              <p>Multi-agent systems for banking-focused fit assessment, interface, delta, and process workflows, with structured outputs, validation, evaluation, and platform integrations.</p>
+              <p>Engineered Python multi-agent systems using LangGraph and LangChain for Fit Assessment, Interface, Delta, and Process banking agents. Built strict structured outputs, validation logic, RAG retrieval, REST/DB integrations, and automated unit plus end-to-end benchmark suites.</p>
+              <div class="project-metrics-row">
+                <span><strong>4+</strong> Specialized Banking Agents</span>
+                <span><strong>E2E</strong> Benchmark &amp; Unit Tested</span>
+              </div>
               <ul class="tag-list" aria-label="Technologies">
-                <li>LangGraph</li><li>Azure OpenAI</li><li>Langfuse</li><li>PostgreSQL</li>
+                <li class="tag-primary">Python</li><li>LangGraph</li><li>Azure OpenAI</li><li>Langfuse</li><li>PostgreSQL</li><li>Redis</li><li>Kubernetes</li>
               </ul>
-              <a class="project-cta" href="https://github.com/adshyam" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">→</span></a>
+              <div class="project-actions-row">
+                <a class="project-cta" href="#lab" data-jump-mode="agentic">Inspect Python pattern <span aria-hidden="true">→</span></a>
+                <a class="project-cta project-cta-muted" href="https://github.com/adshyam" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </article>
 
+          <!-- Case Study 02 -->
           <article class="project-card reveal" data-tilt>
             <div class="project-visual graph-visual" aria-hidden="true">
+              <div class="visual-impact-badge">30+ Page Docs · Neo4j Graph RAG</div>
               <span class="g-node n1"></span><span class="g-node n2"></span><span class="g-node n3"></span><span class="g-node n4"></span><span class="g-node n5"></span><span class="g-node n6"></span>
               <svg viewBox="0 0 400 220" preserveAspectRatio="none"><path d="M75 58L178 105L310 52M178 105L330 166M178 105L92 174M310 52L330 166M92 174L330 166" /></svg>
               <span class="scan-line"></span>
             </div>
             <div class="project-number">02</div>
             <div class="project-content">
-              <p class="project-kicker">Enterprise AI platform</p>
-              <h3>Knowledge graph intelligence</h3>
-              <p>Document extraction, domain-agnostic entity recognition, long-document summarization, and a Neo4j graph for downstream analytics and reasoning.</p>
-              <ul class="tag-list" aria-label="Technologies"><li>GLiNER</li><li>Neo4j</li><li>Azure Doc Intelligence</li></ul>
-              <a class="project-cta" href="https://github.com/adshyam" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">→</span></a>
+              <p class="project-kicker">HTC Global Services · Enterprise AI Platform</p>
+              <h3>Knowledge graph &amp; Graph RAG</h3>
+              <p>Architected an end-to-end Python text labeling and Graph RAG platform combining Azure Document Intelligence for heterogeneous PDFs/DOCX/scans, GLiNER zero-shot NER, LangChain Map-Reduce summarization on 30+ page documents, and a Neo4j reasoning graph.</p>
+              <div class="project-metrics-row">
+                <span><strong>30+ pp</strong> Map-Reduce Summarization</span>
+                <span><strong>Zero-Shot</strong> GLiNER Entity Extraction</span>
+              </div>
+              <ul class="tag-list" aria-label="Technologies">
+                <li class="tag-primary">Python</li><li>GLiNER</li><li>Neo4j</li><li>LangChain</li><li>Azure Doc Intelligence</li>
+              </ul>
+              <div class="project-actions-row">
+                <a class="project-cta" href="#lab" data-jump-mode="retrieval">Inspect RAG code <span aria-hidden="true">→</span></a>
+                <a class="project-cta project-cta-muted" href="https://github.com/adshyam" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </article>
 
+          <!-- Case Study 03 -->
           <article class="project-card reveal" data-tilt>
             <div class="project-visual vector-visual" aria-hidden="true">
+              <div class="visual-impact-badge">Storage-Optimized ANN · vs FAISS &amp; HNSW</div>
               <div class="vector-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="vector-stat"><strong>−50%</strong><span>embedding footprint</span></div>
+              <div class="vector-stat"><strong>-50%</strong><span>embedding footprint</span></div>
             </div>
             <div class="project-number">03</div>
             <div class="project-content">
-              <p class="project-kicker">Retrieval research</p>
+              <p class="project-kicker">Applied Retrieval Research · HTC Global</p>
               <h3>LeaNN vector optimization</h3>
-              <p>Storage-optimized approximate nearest-neighbor indexing with empirical evaluation of recall, latency, and production feasibility against FAISS and HNSW.</p>
-              <ul class="tag-list" aria-label="Technologies"><li>LeaNN</li><li>FAISS</li><li>HNSW</li><li>RAG</li></ul>
-              <a class="project-cta" href="https://github.com/adshyam" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">→</span></a>
+              <p>Researched and implemented Low-Storage Evolutionary Approximate Nearest Neighbor (LeaNN) indexing in Python, cutting embedding memory footprint by over 50% while maintaining parity retrieval recall against FAISS and HNSW across latency/recall benchmarks.</p>
+              <div class="project-metrics-row">
+                <span><strong>&gt;50%</strong> Storage Footprint Reduction</span>
+                <span><strong>Parity</strong> Recall vs. FAISS / HNSW</span>
+              </div>
+              <ul class="tag-list" aria-label="Technologies">
+                <li class="tag-primary">Python</li><li>LeaNN</li><li>FAISS</li><li>HNSW</li><li>NumPy</li><li>RAG</li>
+              </ul>
+              <div class="project-actions-row">
+                <a class="project-cta" href="#lab" data-jump-mode="retrieval">Inspect benchmark code <span aria-hidden="true">→</span></a>
+                <a class="project-cta project-cta-muted" href="https://github.com/adshyam" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </article>
 
+          <!-- Case Study 04 -->
           <article class="project-card reveal" data-tilt>
             <div class="project-visual signal-visual" aria-hidden="true">
+              <div class="visual-impact-badge">PhD Research · Quant Finance</div>
               <svg viewBox="0 0 400 220" preserveAspectRatio="none">
                 <defs><linearGradient id="signalGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#69f0d4"/><stop offset="1" stop-color="#d7ff64"/></linearGradient></defs>
                 <path class="grid" d="M0 44H400M0 88H400M0 132H400M0 176H400M80 0V220M160 0V220M240 0V220M320 0V220"/>
@@ -300,214 +550,534 @@
             </div>
             <div class="project-number">04</div>
             <div class="project-content">
-              <p class="project-kicker">University of Southern Mississippi</p>
-              <h3>Multimodal market intelligence</h3>
-              <p>Event-aware financial pipelines combining LLM-extracted events, FinBERT sentiment, price dynamics, and visual candlestick embeddings for backtestable signals.</p>
-              <ul class="tag-list" aria-label="Technologies"><li>LLM extraction</li><li>FinBERT</li><li>Computer vision</li></ul>
-              <a class="project-cta" href="https://github.com/adshyam" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">→</span></a>
+              <p class="project-kicker">PhD Research Assistant · University of Southern Mississippi</p>
+              <h3>Quant Finance</h3>
+              <p>Doctoral research project uniting event-aware LLM intelligence, FinBERT multimodal forecasting, price dynamics, and computer-vision candlestick embeddings into a timestamp-safe, backtestable signal engine.</p>
+              <div class="project-metrics-row">
+                <span><strong>Zero-Leak</strong> Timestamp-Safe Pipeline</span>
+                <span><strong>3 Pillars</strong> Events · Forecast · Vision</span>
+              </div>
+              <ul class="tag-list" aria-label="Technologies">
+                <li class="tag-primary">Python</li><li>Quant Finance</li><li>PyTorch</li><li>FinBERT</li><li>LLM Schemas</li><li>Computer Vision</li>
+              </ul>
+              <div class="project-actions-row">
+                <a class="project-cta" href="#lab" data-jump-mode="quant">Inspect Quant Finance code <span aria-hidden="true">→</span></a>
+                <a class="project-cta project-cta-muted" href="#research">Explore 3 research pillars <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Additional Production Systems Bento Row -->
+        <div class="extra-work-header reveal">
+          <span class="extra-work-label">Additional Production Systems</span>
+          <p>Computer vision, medical document intelligence, and self-correcting SQL automation delivered across healthcare, retail, and media.</p>
+        </div>
+
+        <div class="bento-work-grid">
+          <article class="bento-card reveal" data-tilt>
+            <div class="bento-top">
+              <span class="bento-kicker">Cardinal Health · GCP</span>
+              <strong class="bento-metric">70% → 94%</strong>
+            </div>
+            <h3>Medical Document AI &amp; Vertex AI Vision</h3>
+            <p>Trained custom Google Cloud Document AI OCR &amp; Form Parsers for typed and handwritten medical scans, raising extraction accuracy from 70% to 94%, paired with Vertex AI AutoML object detection and Dockerized Apache Airflow + Pub/Sub + BigQuery ETL pipelines.</p>
+            <div class="bento-tags">
+              <span>Python</span><span>GCP Document AI</span><span>Vertex AI</span><span>Airflow</span><span>BigQuery</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal" data-tilt>
+            <div class="bento-top">
+              <span class="bento-kicker">HTC Global Services</span>
+              <strong class="bento-metric">5-Pattern SQL</strong>
+            </div>
+            <h3>Self-Correcting Agentic Text-to-SQL</h3>
+            <p>Designed a real-time WebSockets alert framework and multi-agent Text-to-SQL engine using VertexAI (Gemini 1.5 Flash, Code-Bison) across five patterns: RAG schema routing, agentic SQL generation, iterative self-debugging, optimization, and natural-language synthesis.</p>
+            <div class="bento-tags">
+              <span>Python</span><span>WebSockets</span><span>Gemini</span><span>Multi-Agent</span><span>BigQuery</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal" data-tilt>
+            <div class="bento-top">
+              <span class="bento-kicker">HTC Global · Harvard in Tech</span>
+              <strong class="bento-metric">CV + NLP</strong>
+            </div>
+            <h3>Channel-Attention Vision &amp; BERT Fraud NLP</h3>
+            <p>Engineered a multi-head VGG19 + Channel-wise Attention weather classifier with focal loss on national camera feeds, Detectron2 segmentation, DARNN retail attribution, and led a team building BERT + BiLSTM news-fraud classifiers.</p>
+            <div class="bento-tags">
+              <span>Python</span><span>PyTorch</span><span>Detectron2</span><span>OpenCV</span><span>BERT &amp; BiLSTM</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ── Experience ────────────────────────────────── -->
-    <section class="experience section shell" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading reveal">
-        <div>
-          <div class="section-index">03 / Experience</div>
-          <h2 id="experience-title">A career across the AI stack.</h2>
-        </div>
-        <p>From statistical learning and enterprise ML to today's multi-agent and multimodal systems.</p>
-      </div>
-
-      <div class="timeline">
-        <article class="timeline-item current reveal">
-          <div class="timeline-date">2026 to Present</div>
-          <div class="timeline-marker"><span></span></div>
-          <div class="timeline-body"><h3>Senior Generative AI Engineer</h3><p class="company">Globant · Temenos Intelligent Core</p><p>Building generative and agentic AI capabilities for banking workflows; integrating agents with knowledge services, APIs, vector search, databases, and platform interfaces.</p></div>
-        </article>
-        <article class="timeline-item reveal">
-          <div class="timeline-date">2025 to Present</div>
-          <div class="timeline-marker"><span></span></div>
-          <div class="timeline-body"><h3>Research Assistant</h3><p class="company">University of Southern Mississippi</p><p>Researching event-aware, multimodal market intelligence and backtestable signal generation combining LLM-extracted events, visual embeddings, and time-series data.</p></div>
-        </article>
-        <article class="timeline-item reveal">
-          <div class="timeline-date">2023 to 2026</div>
-          <div class="timeline-marker"><span></span></div>
-          <div class="timeline-body"><h3>Senior AI Developer</h3><p class="company">HTC Global Services</p><p>Led applied AI work across agentic Text-to-SQL, knowledge graphs, vector retrieval, computer vision, retail attribution, MLOps, and cloud deployment.</p></div>
-        </article>
-        <article class="timeline-item reveal">
-          <div class="timeline-date">2023</div>
-          <div class="timeline-marker"><span></span></div>
-          <div class="timeline-body"><h3>Data Scientist</h3><p class="company">Cardinal Health</p><p>Built Vertex AI object-detection models and Document AI pipelines, improving document extraction accuracy from 70% to 94% across medical workflows.</p></div>
-        </article>
-        <article class="timeline-item reveal">
-          <div class="timeline-date">2022 to 2024</div>
-          <div class="timeline-marker"><span></span></div>
-          <div class="timeline-body"><h3>Senior Data Scientist</h3><p class="company">Harvard in Tech Seattle</p><p>Led NLP research for news-fraud detection using classical classifiers, BiLSTM, BERT, and sentiment analysis across large-scale media datasets.</p></div>
-        </article>
-        <article class="timeline-item reveal">
-          <div class="timeline-date">2021 to 2023</div>
-          <div class="timeline-marker"><span></span></div>
-          <div class="timeline-body"><h3>Data Scientist</h3><p class="company">Verizon</p><p>Developed predictive models, NLP systems, churn analysis, and AWS-based training and inference workflows serving millions of customers nationwide.</p></div>
-        </article>
-        <article class="timeline-item reveal">
-          <div class="timeline-date">2017 to 2020</div>
-          <div class="timeline-marker"><span></span></div>
-          <div class="timeline-body"><h3>Data Scientist</h3><p class="company">Capital One</p><p>Applied machine learning, fraud analytics, clustering, dimensionality reduction, and statistical modeling at enterprise scale across financial product lines.</p></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ── Expertise ─────────────────────────────────── -->
+    <!-- ── Interactive Python & AI/ML Expertise Matrix ──────────────── -->
     <section class="expertise section" id="expertise" aria-labelledby="expertise-title">
       <div class="shell">
         <div class="section-heading reveal">
           <div>
-            <div class="section-index">04 / Expertise</div>
-            <h2 id="expertise-title">Deep technical range.<br/>One systems mindset.</h2>
+            <div class="section-index">03 / Technical Mastery</div>
+            <h2 id="expertise-title">Deep Python craft.<br/>End-to-end AI/ML.</h2>
           </div>
+          <p>Filter across my core engineering domains spanning Python algorithms, generative AI, classical statistical ML, deep learning, retrieval, and multi-cloud MLOps.</p>
         </div>
+
+        <!-- Interactive Category Filters -->
+        <div class="expertise-filters reveal" role="tablist" aria-label="Filter expertise areas">
+          <button type="button" role="tab" aria-selected="true" data-skill-filter="all">All Domains (6)</button>
+          <button type="button" role="tab" aria-selected="false" data-skill-filter="python">Python &amp; Algorithms</button>
+          <button type="button" role="tab" aria-selected="false" data-skill-filter="genai">Agentic &amp; GenAI</button>
+          <button type="button" role="tab" aria-selected="false" data-skill-filter="ml">Classical ML &amp; DL</button>
+          <button type="button" role="tab" aria-selected="false" data-skill-filter="ops">Retrieval &amp; MLOps</button>
+        </div>
+
         <div class="expertise-grid">
-          <article class="expertise-card reveal" data-tilt>
-            <div class="expertise-icon expertise-icon-agent" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="4.5" fill="currentColor" opacity=".9"/><circle cx="13" cy="13" r="10.5" stroke="currentColor" stroke-width="1.4" opacity=".35"/><circle cx="13" cy="2" r="2" fill="currentColor" opacity=".8"/><circle cx="13" cy="24" r="2" fill="currentColor" opacity=".8"/><circle cx="2" cy="13" r="2" fill="currentColor" opacity=".8"/><circle cx="24" cy="13" r="2" fill="currentColor" opacity=".8"/></svg>
+          <article class="expertise-card expertise-card-highlight reveal" data-tilt data-skill-group="python">
+            <div class="expertise-head">
+              <div class="expertise-icon expertise-icon-python" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M9 7L4 13L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 7L22 13L17 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 5L11.5 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".75"/></svg>
+              </div>
+              <span class="expertise-badge">9+ YRS CORE</span>
             </div>
-            <span>01</span>
+            <span>01 / Core Language</span>
+            <h3>Python Engineering &amp; Algorithms</h3>
+            <p>Production-grade Python architecture, typed APIs, vectorized numerical computing, data structures &amp; algorithms, distributed PySpark, and complex TSQL / BigQuery / PostgreSQL optimization.</p>
+            <div class="skill-chips">
+              <span>Python</span><span>NumPy</span><span>Pandas</span><span>SciPy</span><span>PySpark</span><span>SQL</span><span>REST APIs</span><span>WebSockets</span><span>Unit &amp; E2E Tests</span>
+            </div>
+          </article>
+
+          <article class="expertise-card reveal" data-tilt data-skill-group="genai">
+            <div class="expertise-head">
+              <div class="expertise-icon expertise-icon-agent" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="4.5" fill="currentColor" opacity=".9"/><circle cx="13" cy="13" r="10.5" stroke="currentColor" stroke-width="1.4" opacity=".35"/><circle cx="13" cy="2" r="2" fill="currentColor" opacity=".8"/><circle cx="13" cy="24" r="2" fill="currentColor" opacity=".8"/><circle cx="2" cy="13" r="2" fill="currentColor" opacity=".8"/><circle cx="24" cy="13" r="2" fill="currentColor" opacity=".8"/></svg>
+              </div>
+              <span class="expertise-badge">PRODUCTION</span>
+            </div>
+            <span>02 / GenAI</span>
             <h3>Agentic &amp; Generative AI</h3>
-            <p>Multi-agent orchestration, RAG, prompt engineering, structured outputs, evaluation, and observability.</p>
-            <div class="skill-line">LangGraph · LangChain · Azure OpenAI · Gemini · Langfuse</div>
-          </article>
-          <article class="expertise-card reveal" data-tilt>
-            <div class="expertise-icon expertise-icon-ml" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M3 21 L9 13 L15 17 L21 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="7" r="2.5" fill="currentColor"/><circle cx="3" cy="21" r="2" fill="currentColor" opacity=".5"/></svg>
+            <p>Multi-agent orchestration, self-correcting tool loops, prompt engineering, strict JSON structured outputs, benchmark evaluation, and production observability.</p>
+            <div class="skill-chips">
+              <span>LangGraph</span><span>LangChain</span><span>Azure OpenAI</span><span>Gemini</span><span>Claude</span><span>GPT-4o</span><span>Llama 3.2</span><span>Langfuse</span>
             </div>
-            <span>02</span>
-            <h3>Machine Learning</h3>
-            <p>Supervised and unsupervised learning, deep neural networks, forecasting, NLP, and experimentation.</p>
-            <div class="skill-line">TensorFlow · PyTorch · Scikit-learn · BERT · XGBoost</div>
           </article>
-          <article class="expertise-card reveal" data-tilt>
-            <div class="expertise-icon expertise-icon-knowledge" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="7" cy="7" r="3" fill="currentColor" opacity=".9"/><circle cx="19" cy="7" r="3" fill="currentColor" opacity=".6"/><circle cx="13" cy="19" r="3" fill="currentColor" opacity=".75"/><line x1="7" y1="7" x2="19" y2="7" stroke="currentColor" stroke-width="1.5" opacity=".45"/><line x1="7" y1="7" x2="13" y2="19" stroke="currentColor" stroke-width="1.5" opacity=".45"/><line x1="19" y1="7" x2="13" y2="19" stroke="currentColor" stroke-width="1.5" opacity=".45"/></svg>
+
+          <article class="expertise-card reveal" data-tilt data-skill-group="ml">
+            <div class="expertise-head">
+              <div class="expertise-icon expertise-icon-ml" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M3 21 L9 13 L15 17 L21 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="7" r="2.5" fill="currentColor"/><circle cx="3" cy="21" r="2" fill="currentColor" opacity=".5"/></svg>
+              </div>
+              <span class="expertise-badge">MATH + STATS</span>
             </div>
-            <span>03</span>
-            <h3>Knowledge &amp; Retrieval</h3>
-            <p>Vector search, Graph RAG, entity extraction, document intelligence, and retrieval optimization.</p>
-            <div class="skill-line">Neo4j · FAISS · HNSW · Redis · Azure AI Search</div>
+            <span>03 / Machine Learning</span>
+            <h3>Classical ML, Statistics &amp; Forecasting</h3>
+            <p>Supervised &amp; unsupervised modeling, ensemble methods, clustering, dimensionality reduction, ARIMA time-series forecasting, causal inference, choice modeling, and A/B experimentation.</p>
+            <div class="skill-chips">
+              <span>Scikit-Learn</span><span>XGBoost</span><span>Random Forest</span><span>SVM</span><span>PCA &amp; t-SNE</span><span>K-Prototypes</span><span>DBSCAN</span><span>ARIMA</span><span>A/B Testing</span>
+            </div>
           </article>
-          <article class="expertise-card reveal" data-tilt>
-            <div class="expertise-icon expertise-icon-cloud" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M6.5 19 C3.5 19 2.5 15 5.5 13.5 C5.5 10 8.5 8 11.5 9 C12.5 6 16.5 5 19 7.5 C22.5 7.5 24.5 11 22.5 14 C24.5 14 24.5 18 21.5 19 Z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+
+          <article class="expertise-card reveal" data-tilt data-skill-group="ml">
+            <div class="expertise-head">
+              <div class="expertise-icon expertise-icon-dl" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="4" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="4" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="16" width="6" height="6" rx="1.5" fill="currentColor" opacity=".85"/><path d="M9 7H17M6 10L12 16M20 10L14 16" stroke="currentColor" stroke-width="1.4" opacity=".55"/></svg>
+              </div>
+              <span class="expertise-badge">CV &amp; NLP</span>
             </div>
-            <span>04</span>
-            <h3>Cloud &amp; MLOps</h3>
-            <p>Scalable data and model pipelines across Azure, GCP, and AWS with containerized deployment.</p>
-            <div class="skill-line">Docker · Kubernetes · MLflow · Databricks · Airflow</div>
+            <span>04 / Deep Learning</span>
+            <h3>Deep Learning, NLP &amp; Computer Vision</h3>
+            <p>Custom neural architectures including CNNs, VGG19 with channel attention, BiLSTM, DARNN, BERT/FinBERT transformers, Detectron2 object segmentation, and real-time OpenCV pipelines.</p>
+            <div class="skill-chips">
+              <span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>Detectron2</span><span>OpenCV</span><span>Hugging Face</span><span>BERT &amp; FinBERT</span><span>DARNN</span><span>NLTK</span>
+            </div>
+          </article>
+
+          <article class="expertise-card reveal" data-tilt data-skill-group="ops">
+            <div class="expertise-head">
+              <div class="expertise-icon expertise-icon-knowledge" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="7" cy="7" r="3" fill="currentColor" opacity=".9"/><circle cx="19" cy="7" r="3" fill="currentColor" opacity=".6"/><circle cx="13" cy="19" r="3" fill="currentColor" opacity=".75"/><line x1="7" y1="7" x2="19" y2="7" stroke="currentColor" stroke-width="1.5" opacity=".45"/><line x1="7" y1="7" x2="13" y2="19" stroke="currentColor" stroke-width="1.5" opacity=".45"/><line x1="19" y1="7" x2="13" y2="19" stroke="currentColor" stroke-width="1.5" opacity=".45"/></svg>
+              </div>
+              <span class="expertise-badge">-50% STORAGE</span>
+            </div>
+            <span>05 / Retrieval</span>
+            <h3>Knowledge Graphs &amp; Vector Search</h3>
+            <p>Hybrid Graph RAG, storage-optimized approximate nearest-neighbor indexing (LeaNN), zero-shot NER, enterprise document parsing, and recall/latency benchmarking.</p>
+            <div class="skill-chips">
+              <span>Neo4j</span><span>LeaNN</span><span>FAISS</span><span>HNSW</span><span>Redis Vector</span><span>Azure AI Search</span><span>GLiNER</span><span>Document AI</span>
+            </div>
+          </article>
+
+          <article class="expertise-card reveal" data-tilt data-skill-group="ops">
+            <div class="expertise-head">
+              <div class="expertise-icon expertise-icon-cloud" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M6.5 19 C3.5 19 2.5 15 5.5 13.5 C5.5 10 8.5 8 11.5 9 C12.5 6 16.5 5 19 7.5 C22.5 7.5 24.5 11 22.5 14 C24.5 14 24.5 18 21.5 19 Z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+              </div>
+              <span class="expertise-badge">3 CLOUDS</span>
+            </div>
+            <span>06 / Platform</span>
+            <h3>Multi-Cloud &amp; Production MLOps</h3>
+            <p>Containerized ML serving, automated ETL DAGs, experiment tracking, data version control, and end-to-end cloud orchestration across Azure, GCP, and AWS.</p>
+            <div class="skill-chips">
+              <span>Azure ML &amp; AKS</span><span>GCP Vertex AI</span><span>AWS SageMaker</span><span>Docker</span><span>Kubernetes</span><span>MLflow</span><span>DVC</span><span>Databricks</span><span>Airflow</span>
+            </div>
           </article>
         </div>
       </div>
+
       <div class="ticker" aria-hidden="true">
-        <div class="ticker-row ticker-forward">PYTHON <i>◆</i> LANGGRAPH <i>◆</i> RAG <i>◆</i> COMPUTER VISION <i>◆</i> KNOWLEDGE GRAPHS <i>◆</i> MLOPS <i>◆</i> AGENTIC AI <i>◆</i> VECTOR SEARCH <i>◆</i> FINBERT <i>◆</i> NEO4J <i>◆</i> PYTORCH <i>◆</i> PYTHON <i>◆</i> LANGGRAPH <i>◆</i> RAG <i>◆</i> COMPUTER VISION <i>◆</i> KNOWLEDGE GRAPHS <i>◆</i> MLOPS <i>◆</i> AGENTIC AI <i>◆</i> VECTOR SEARCH <i>◆</i> FINBERT <i>◆</i> NEO4J <i>◆</i> PYTORCH <i>◆</i></div>
-        <div class="ticker-row ticker-reverse">AZURE OPENAI <i>◆</i> TENSORFLOW <i>◆</i> KUBERNETES <i>◆</i> DOCKER <i>◆</i> MLFLOW <i>◆</i> DATABRICKS <i>◆</i> SCIKIT-LEARN <i>◆</i> XGBOOST <i>◆</i> BERT <i>◆</i> REDIS <i>◆</i> AIRFLOW <i>◆</i> AZURE OPENAI <i>◆</i> TENSORFLOW <i>◆</i> KUBERNETES <i>◆</i> DOCKER <i>◆</i> MLFLOW <i>◆</i> DATABRICKS <i>◆</i> SCIKIT-LEARN <i>◆</i> XGBOOST <i>◆</i> BERT <i>◆</i> REDIS <i>◆</i> AIRFLOW <i>◆</i></div>
+        <div class="ticker-row ticker-forward">PYTHON <i>◆</i> PYTORCH <i>◆</i> LANGGRAPH <i>◆</i> TENSORFLOW <i>◆</i> RAG &amp; GRAPH RAG <i>◆</i> COMPUTER VISION <i>◆</i> SCIKIT-LEARN <i>◆</i> NEO4J <i>◆</i> FINBERT <i>◆</i> LEANN <i>◆</i> MLOPS <i>◆</i> PYTHON <i>◆</i> PYTORCH <i>◆</i> LANGGRAPH <i>◆</i> TENSORFLOW <i>◆</i> RAG &amp; GRAPH RAG <i>◆</i> COMPUTER VISION <i>◆</i> SCIKIT-LEARN <i>◆</i> NEO4J <i>◆</i> FINBERT <i>◆</i> LEANN <i>◆</i> MLOPS <i>◆</i></div>
+        <div class="ticker-row ticker-reverse">AZURE OPENAI <i>◆</i> GCP VERTEX AI <i>◆</i> AWS SAGEMAKER <i>◆</i> KUBERNETES <i>◆</i> DOCKER <i>◆</i> MLFLOW <i>◆</i> DATABRICKS <i>◆</i> PYSPARK <i>◆</i> XGBOOST <i>◆</i> DETECTRON2 <i>◆</i> AIRFLOW <i>◆</i> AZURE OPENAI <i>◆</i> GCP VERTEX AI <i>◆</i> AWS SAGEMAKER <i>◆</i> KUBERNETES <i>◆</i> DOCKER <i>◆</i> MLFLOW <i>◆</i> DATABRICKS <i>◆</i> PYSPARK <i>◆</i> XGBOOST <i>◆</i> DETECTRON2 <i>◆</i> AIRFLOW <i>◆</i></div>
       </div>
     </section>
 
-    <!-- ── Research & Open Source ───────────────────── -->
+    <!-- ── 9+ Years Experience Timeline ──────────────────────────────── -->
+    <section class="experience section shell" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading reveal">
+        <div>
+          <div class="section-index">04 / Experience</div>
+          <h2 id="experience-title">9+ years across the<br/>entire AI/ML stack.</h2>
+        </div>
+        <p>Continuous hands-on Python &amp; AI progression from enterprise statistical learning (2017) to doctoral research and multi-agent banking platforms (2026).</p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item current reveal">
+          <div class="timeline-date">Apr 2026 – Present</div>
+          <div class="timeline-marker"><span></span></div>
+          <div class="timeline-body">
+            <div class="timeline-role">
+              <h3>Senior Generative AI Engineer</h3>
+              <p class="company">Globant · Temenos Intelligent Core</p>
+            </div>
+            <div class="timeline-desc">
+              <p>Architecting production Python multi-agent banking capabilities (Fit Assessment, Interface, Delta, Process agents) with LangGraph, LangChain, structured outputs, RAG, REST/DB integrations, and automated unit + E2E evaluation.</p>
+              <div class="timeline-tags"><span>Python</span><span>LangGraph</span><span>Azure OpenAI</span><span>Langfuse</span><span>PostgreSQL</span><span>Kubernetes</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item current-alt reveal">
+          <div class="timeline-date">Sep 2025 – Present</div>
+          <div class="timeline-marker"><span></span></div>
+          <div class="timeline-body">
+            <div class="timeline-role">
+              <h3>Research Assistant (PhD AI)</h3>
+              <p class="company">University of Southern Mississippi · Project: Quant Finance</p>
+            </div>
+            <div class="timeline-desc">
+              <p>Leading doctoral research under the <strong>Quant Finance</strong> project across three core pillars: timestamp-safe event-aware LLM intelligence with strict JSON verification, FinBERT multimodal forecasting, and computer-vision candlestick backtestable signals.</p>
+              <div class="timeline-tags"><span>Python</span><span>Quant Finance</span><span>PyTorch</span><span>FinBERT</span><span>LLM Agents</span><span>Computer Vision</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-date">May 2023 – Apr 2026</div>
+          <div class="timeline-marker"><span></span></div>
+          <div class="timeline-body">
+            <div class="timeline-role">
+              <h3>Senior AI Developer</h3>
+              <p class="company">HTC Global Services · Troy, MI</p>
+            </div>
+            <div class="timeline-desc">
+              <p>Led applied AI delivery across LeaNN vector optimization (&gt;50% storage reduction), Neo4j Graph RAG + GLiNER, 5-pattern self-correcting Text-to-SQL with WebSockets, VGG19 Channel-Attention CV, Detectron2, DARNN retail attribution, Databricks, and AKS/Docker MLOps.</p>
+              <div class="timeline-tags"><span>Python</span><span>LeaNN &amp; FAISS</span><span>Neo4j</span><span>PyTorch</span><span>Databricks</span><span>MLflow &amp; DVC</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-date">Jan 2023 – Jun 2023</div>
+          <div class="timeline-marker"><span></span></div>
+          <div class="timeline-body">
+            <div class="timeline-role">
+              <h3>Data Scientist</h3>
+              <p class="company">Cardinal Health · Columbus, OH</p>
+            </div>
+            <div class="timeline-desc">
+              <p>Built Vertex AI AutoML object-detection models and custom GCP Document AI OCR/Form parsers, increasing extraction accuracy from <strong>70% to 94%</strong> on scanned medical forms, backed by Dockerized Airflow, Pub/Sub, Cloud Functions, and BigQuery.</p>
+              <div class="timeline-tags"><span>Python</span><span>70% → 94% DocAI</span><span>Vertex AI</span><span>Apache Airflow</span><span>BigQuery</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-date">May 2022 – Feb 2024</div>
+          <div class="timeline-marker"><span></span></div>
+          <div class="timeline-body">
+            <div class="timeline-role">
+              <h3>Senior Data Scientist (Team Lead)</h3>
+              <p class="company">Harvard in Tech Seattle · Seattle, WA</p>
+            </div>
+            <div class="timeline-desc">
+              <p>Led the Data Science team and mentored junior scientists in NLP, building multi-model news fraud and misinformation detection systems combining Naive Bayes, Bidirectional LSTM, Hugging Face BERT, and sentiment features.</p>
+              <div class="timeline-tags"><span>Python</span><span>BERT</span><span>BiLSTM</span><span>NLP Team Lead</span><span>Scikit-Learn</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-date">Jan 2021 – Jan 2023</div>
+          <div class="timeline-marker"><span></span></div>
+          <div class="timeline-body">
+            <div class="timeline-role">
+              <h3>Data Scientist</h3>
+              <p class="company">Verizon · Cincinnati, OH</p>
+            </div>
+            <div class="timeline-desc">
+              <p>Engineered predictive churn models (Random Forest, Lasso, SVM, Neural Networks, ensembles), PCA/t-SNE dimensionality analysis, energy-domain BERT attention modeling, and decoupled AWS SageMaker/Batch training + Lambda inference pipelines.</p>
+              <div class="timeline-tags"><span>Python</span><span>AWS SageMaker</span><span>AWS Lambda</span><span>Scikit-Learn</span><span>BERT</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-date">May 2017 – Oct 2020</div>
+          <div class="timeline-marker"><span></span></div>
+          <div class="timeline-body">
+            <div class="timeline-role">
+              <h3>Data Scientist</h3>
+              <p class="company">Capital One · Plano, TX</p>
+            </div>
+            <div class="timeline-desc">
+              <p>Built large-scale PySpark/SparkSQL feature pipelines, transaction fraud detection, L1/L2 regularized classification, Gradient-Boosted Trees, SVM, hybrid Hierarchical + K-Means customer clustering, and social NLP sentiment analytics.</p>
+              <div class="timeline-tags"><span>Python</span><span>PySpark &amp; SparkSQL</span><span>Fraud ML</span><span>XGBoost / GBT</span><span>NLTK</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── Academic Pedigree: Math → AI → PhD CS ─────────────────────── -->
+    <section class="education section" id="education" aria-labelledby="education-title">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <div>
+            <div class="section-index">05 / Academic Credentials</div>
+            <h2 id="education-title">Built on mathematics.<br/>Mastered in AI &amp; CS.</h2>
+          </div>
+          <p>A rare three-degree academic arc grounding practical Python software engineering in formal mathematical theory and doctoral AI research.</p>
+        </div>
+
+        <div class="degree-pathway reveal" aria-hidden="true">
+          <span>B.S. Applied Math</span>
+          <i>→</i>
+          <span>M.S. Applied AI</span>
+          <i>→</i>
+          <span class="pathway-active">PhD Computer Science (AI)</span>
+        </div>
+
+        <div class="degree-grid">
+          <article class="degree-card degree-card-phd reveal" data-tilt>
+            <div class="degree-top">
+              <span class="degree-status">Doctoral · In Progress</span>
+              <span class="degree-step">03</span>
+            </div>
+            <h3>PhD in Computer Science<br/><small>Specialization in Artificial Intelligence</small></h3>
+            <p class="degree-school">University of Southern Mississippi (USM) · Mississippi, USA</p>
+            <p class="degree-focus">Research Assistant on the Quant Finance doctoral project, advancing event-aware LLM intelligence, multimodal forecasting, FinBERT sentiment modeling, and vision-enhanced backtestable signals.</p>
+            <div class="degree-pills">
+              <span>Quant Finance</span><span>Multimodal LLMs</span><span>Computer Vision</span>
+            </div>
+          </article>
+
+          <article class="degree-card reveal" data-tilt>
+            <div class="degree-top">
+              <span class="degree-status">Master's Degree</span>
+              <span class="degree-step">02</span>
+            </div>
+            <h3>M.S. in Applied Artificial Intelligence</h3>
+            <p class="degree-school">University of San Diego (USD) · California, USA</p>
+            <p class="degree-focus">Graduate mastery of deep neural networks, natural language processing, computer vision, reinforcement &amp; statistical learning, and production ML engineering.</p>
+            <div class="degree-pills">
+              <span>Deep Learning</span><span>NLP &amp; Vision</span><span>Applied ML</span>
+            </div>
+          </article>
+
+          <article class="degree-card reveal" data-tilt>
+            <div class="degree-top">
+              <span class="degree-status">Bachelor's Degree</span>
+              <span class="degree-step">01</span>
+            </div>
+            <h3>B.S. in Applied Mathematics</h3>
+            <p class="degree-school">University of New Mexico (UNM) · New Mexico, USA</p>
+            <p class="degree-focus">Rigorous foundation in probability theory, mathematical statistics, linear algebra, multivariate calculus, numerical optimization, and algorithmic modeling.</p>
+            <div class="degree-pills">
+              <span>Probability &amp; Stats</span><span>Linear Algebra</span><span>Optimization</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Doctoral Research & Live Open Source ──────────────────────── -->
     <section class="research section" id="research" aria-labelledby="research-title">
       <div class="shell">
         <div class="section-heading reveal">
           <div>
-            <div class="section-index">05 / Research &amp; Open Source</div>
-            <h2 id="research-title">Research that turns signals into evidence.</h2>
+            <div class="section-index">06 / Research &amp; Open Source</div>
+            <h2 id="research-title">Research that turns<br/>signals into evidence.</h2>
           </div>
-          <p>Current doctoral work at the University of Southern Mississippi, connecting language models, multimodal learning, and measurable market behavior.</p>
+          <p>Doctoral Research Assistant work at the University of Southern Mississippi, connecting large language models, multimodal learning, and measurable market behavior.</p>
         </div>
-        <div class="research-grid">
-          <article class="research-card reveal" data-tilt>
-            <span>01 / Data integrity</span>
-            <h3>Event-aware intelligence</h3>
-            <p>Timestamp-safe financial pipelines use LLM extraction, agentic verification, strict schemas, and source-traceable evidence spans.</p>
-            <div class="research-flow" aria-hidden="true"><i>News</i><b>→</b><i>Events</i><b>→</b><i>Evidence</i></div>
-          </article>
-          <article class="research-card reveal" data-tilt>
-            <span>02 / Predictive modeling</span>
-            <h3>Multimodal forecasting</h3>
-            <p>Price dynamics, FinBERT sentiment, and structured event features combine to forecast abnormal returns, volatility shifts, and downside risk.</p>
-            <div class="research-flow" aria-hidden="true"><i>Price</i><b>+</b><i>Language</i><b>+</b><i>Events</i></div>
-          </article>
-          <article class="research-card reveal" data-tilt>
-            <span>03 / Vision extension</span>
-            <h3>Backtestable signal generation</h3>
-            <p>Cross-sectional ranking and visual candlestick embeddings connect corporate events with price-formation dynamics.</p>
-            <div class="research-flow" aria-hidden="true"><i>Vision</i><b>→</b><i>Signals</i><b>→</b><i>Backtest</i></div>
-          </article>
+
+        <!-- Flagship Doctoral Research Umbrella Container: Quant Finance -->
+        <div class="research-project-shell reveal">
+          <div class="research-project-header">
+            <div class="research-project-title-group">
+              <div class="research-project-badges">
+                <span class="research-project-badge">PhD Research Project</span>
+                <span class="research-project-role">Research Assistant · USM · Sep 2025 – Present</span>
+              </div>
+              <h3>Quant Finance</h3>
+              <p>Event-aware multimodal market intelligence combining strict LLM event extraction, FinBERT predictive modeling, and computer-vision candlestick signal generation.</p>
+            </div>
+            <div class="research-project-pillars" aria-label="Core workstreams under Quant Finance">
+              <span><i>01</i> Event-Aware Intelligence</span>
+              <span><i>02</i> Multimodal Forecasting</span>
+              <span><i>03</i> Backtestable Signals</span>
+            </div>
+          </div>
+
+          <div class="research-grid">
+            <article class="research-card" data-tilt>
+              <span>01 / Data integrity</span>
+              <h4>Event-aware intelligence</h4>
+              <p>Timestamp-safe Python financial pipelines use LLM extraction, agentic verification, strict JSON schemas, and deduplication with source-traceable evidence spans.</p>
+              <div class="research-flow" aria-hidden="true"><i>News</i><b>→</b><i>Events</i><b>→</b><i>Evidence</i></div>
+            </article>
+            <article class="research-card" data-tilt>
+              <span>02 / Predictive modeling</span>
+              <h4>Multimodal forecasting</h4>
+              <p>Price dynamics, FinBERT sentiment baselines, and structured event features fuse to forecast multi-horizon abnormal returns, volatility shifts, and downside tail risk.</p>
+              <div class="research-flow" aria-hidden="true"><i>Price</i><b>+</b><i>Language</i><b>+</b><i>Events</i></div>
+            </article>
+            <article class="research-card" data-tilt>
+              <span>03 / Vision extension</span>
+              <h4>Backtestable signals</h4>
+              <p>Cross-sectional ranking engines integrate computer-vision candlestick pattern embeddings to evaluate corporate event impact on price-formation dynamics.</p>
+              <div class="research-flow" aria-hidden="true"><i>Vision</i><b>→</b><i>Signals</i><b>→</b><i>Backtest</i></div>
+            </article>
+          </div>
         </div>
 
         <div class="github-panel reveal" data-github-user="adshyam">
           <div class="github-panel-copy">
-            <span class="github-kicker">Live from GitHub</span>
+            <span class="github-kicker">Live from GitHub · Python &amp; AI/ML</span>
             <h3>Building in public.</h3>
-            <p>Public repository activity, refreshed from GitHub when this page loads.</p>
-            <a href="https://github.com/adshyam" target="_blank" rel="noreferrer">Open GitHub profile <span aria-hidden="true">↗</span></a>
+            <p>Public Python, AI/ML, and deep learning repositories, refreshed directly from GitHub when this page loads.</p>
+            <a href="https://github.com/adshyam" target="_blank" rel="noreferrer">Open GitHub profile (@adshyam) <span aria-hidden="true">↗</span></a>
           </div>
           <div class="github-live" aria-live="polite">
             <div class="github-stats">
-              <div><strong id="github-repos">...</strong><span>Public repos</span></div>
-              <div><strong id="github-stars">...</strong><span>Total stars</span></div>
-              <div><strong id="github-followers">...</strong><span>Followers</span></div>
+              <div><strong id="github-repos">35+</strong><span>Public repos</span></div>
+              <div><strong id="github-stars">9+</strong><span>Total stars</span></div>
+              <div><strong id="github-followers">Active</strong><span>Open source</span></div>
             </div>
-            <div class="github-recent" id="github-recent"><span class="github-loading">Loading recent activity…</span></div>
+            <div class="github-recent" id="github-recent"><span class="github-loading">Loading recent repositories…</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── Education ─────────────────────────────────── -->
-    <section class="education section shell reveal" aria-labelledby="education-title">
-      <div class="section-index">06 / Education</div>
-      <h2 id="education-title">Built on mathematics.<br/>Advanced through AI.</h2>
-      <div class="degree-grid">
-        <article data-tilt><span>In progress</span><h3>PhD in Computer Science, Specialization in AI</h3><p>University of Southern Mississippi (USM) · Mississippi, USA</p></article>
-        <article data-tilt><span>Master's</span><h3>Applied Artificial Intelligence</h3><p>University of San Diego (USD) · California, USA</p></article>
-        <article data-tilt><span>Bachelor's</span><h3>Applied Mathematics</h3><p>University of New Mexico (UNM) · New Mexico, USA</p></article>
-      </div>
-    </section>
-
-    <!-- ── Contact ───────────────────────────────────── -->
+    <!-- ── Contact CTA ───────────────────────────────────────────────── -->
     <section class="contact" aria-labelledby="contact-title">
       <div class="contact-orb" aria-hidden="true"></div>
       <div class="shell contact-inner reveal">
-        <p class="eyebrow"><span></span> Open to meaningful AI challenges</p>
+        <p class="eyebrow"><span></span> Open to Senior / Staff AI, ML &amp; Python Engineering Roles</p>
         <h2 id="contact-title">Let's build what's<br/><em>next.</em></h2>
         <a class="contact-email" href="mailto:shyamadhikari202@gmail.com">shyamadhikari202@gmail.com <span aria-hidden="true">↗</span></a>
         <div class="contact-actions">
-          <a class="contact-linkedin-btn" href="https://www.linkedin.com/in/shyam-adhikari" target="_blank" rel="noreferrer">
+          <a class="contact-btn-solid" href="https://www.linkedin.com/in/shyam-adhikari" target="_blank" rel="noreferrer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             Connect on LinkedIn
           </a>
-          <a class="contact-github-btn" href="https://github.com/adshyam" target="_blank" rel="noreferrer">
+          <a class="contact-btn-outline" href="https://github.com/adshyam" target="_blank" rel="noreferrer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
             View GitHub
           </a>
+          <a class="contact-btn-outline" href="assets/Shyam_Adhikari_Sr_AI_Engineer.pdf" download>
+            Download Resume (PDF) ↗
+          </a>
         </div>
-        <p class="contact-response">I typically respond within 24 hours.</p>
-        <div class="contact-links">
-          <button class="contact-phone" data-phone="+15133608642" aria-label="Copy phone number to clipboard">
-            +1 513 360 8642<span class="copy-hint">click to copy</span>
+        <div class="contact-meta-row">
+          <p class="contact-response">Typically responds within 24 hours.</p>
+          <button class="contact-phone" type="button" data-phone="+15133608642" aria-label="Copy phone number to clipboard">
+            <span>+1 513 360 8642</span>
+            <span class="copy-hint">Click to copy</span>
           </button>
         </div>
       </div>
     </section>
   </main>
 
-  <button class="back-to-top" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></button>
+  <!-- 60-Second Recruiter Brief Modal -->
+  <div class="brief-modal" id="brief-modal" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title" hidden>
+    <div class="brief-backdrop" data-close-brief></div>
+    <div class="brief-dialog">
+      <div class="brief-header">
+        <div>
+          <span class="brief-kicker">60-SECOND CANDIDATE SNAPSHOT</span>
+          <h2 id="brief-modal-title">Shyam Adhikari · Senior AI/ML &amp; Python Engineer</h2>
+        </div>
+        <button class="brief-close" type="button" data-close-brief aria-label="Close recruiter brief">×</button>
+      </div>
+
+      <div class="brief-grid">
+        <div class="brief-stat">
+          <strong>9+ Years</strong>
+          <span>Production Python &amp; AI/ML</span>
+        </div>
+        <div class="brief-stat">
+          <strong>3 Degrees</strong>
+          <span>BS Math · MS AI · PhD CS</span>
+        </div>
+        <div class="brief-stat">
+          <strong>3 Clouds</strong>
+          <span>Azure · GCP · AWS</span>
+        </div>
+        <div class="brief-stat">
+          <strong>Proven Lift</strong>
+          <span>70%→94% OCR · -50% Vector</span>
+        </div>
+      </div>
+
+      <div class="brief-sections">
+        <div>
+          <h3>Target Roles</h3>
+          <p>Senior / Staff AI Engineer · Senior Machine Learning Engineer · Generative / Agentic AI Architect · Applied AI Scientist (Python)</p>
+        </div>
+        <div>
+          <h3>Core Python &amp; AI/ML Stack</h3>
+          <p>Python, SQL, PySpark, PyTorch, TensorFlow, Scikit-Learn, XGBoost, LangGraph, LangChain, Azure OpenAI, Gemini, Claude, BERT/FinBERT, OpenCV, Detectron2, Neo4j, FAISS/HNSW/LeaNN, Docker, Kubernetes, MLflow, Databricks, Airflow.</p>
+        </div>
+        <div>
+          <h3>Enterprise Track Record</h3>
+          <p>Globant (Temenos Banking Core), HTC Global Services, Cardinal Health, Verizon, Capital One, Harvard in Tech Seattle (Team Lead), and University of Southern Mississippi (PhD Research Assistant, Quant Finance).</p>
+        </div>
+      </div>
+
+      <div class="brief-footer">
+        <button class="button button-primary" type="button" id="copy-brief-btn">Copy Summary for ATS / Team</button>
+        <a class="button button-secondary" href="assets/Shyam_Adhikari_Sr_AI_Engineer.pdf" download>Download Resume PDF ↗</a>
+        <a class="button button-ghost" href="mailto:shyamadhikari202@gmail.com">Email Shyam ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></button>
 
   <footer class="site-footer">
-    <div class="shell"><span>© <span id="year"></span> Shyam Adhikari</span><span>Designed around intelligence, clarity, and motion.</span><a href="#top">Back to top ↑</a></div>
+    <div class="shell">
+      <span>© <span id="year"></span> Shyam Adhikari · Senior AI/ML &amp; Python Engineer</span>
+      <span>BS Applied Math · MS Applied AI · PhD Computer Science (AI)</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </footer>
 
-  <script src="script.js?v=20260928d" defer></script>
+  <script src="script.js?v=20261203a" defer></script>
 </body>
 </html>
