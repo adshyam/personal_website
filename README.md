@@ -1,12 +1,12 @@
 # Shyam Adhikari | Senior AI/ML & Python Engineer Portfolio
 
-[![Live Portfolio](https://img.shields.io/badge/Live%20Site-adshyam.github.io-d8ff68?style=for-the-badge&logo=githubpages&logoColor=07090f)](https://adshyam.github.io/)
-[![Deploy to GitHub Pages](https://github.com/adshyam/adshyam.github.io/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/adshyam/adshyam.github.io/actions/workflows/deploy-pages.yml)
-[![Zero Dependencies](https://img.shields.io/badge/Stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20Vanilla%20JS-69f0d4?style=flat-square)](https://adshyam.github.io/)
+[![Live Portfolio](https://img.shields.io/badge/Live%20Site-adshyam.github.io%2Fpersonal__website-d8ff68?style=for-the-badge&logo=githubpages&logoColor=07090f)](https://adshyam.github.io/personal_website/)
+[![Deploy to GitHub Pages](https://github.com/adshyam/personal_website/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/adshyam/personal_website/actions/workflows/deploy-pages.yml)
+[![Zero Dependencies](https://img.shields.io/badge/Stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20Vanilla%20JS-69f0d4?style=flat-square)](https://adshyam.github.io/personal_website/)
 
 Personal engineering portfolio for **Shyam Adhikari** — Senior AI/ML & Python Engineer with **9+ years of production experience** across enterprise banking, healthcare, retail, and telecom, backed by a **B.S. in Applied Mathematics (UNM)**, **M.S. in Applied Artificial Intelligence (USD)**, and **PhD in Computer Science, AI Specialization (USM, in progress)**.
 
-**Live Website:** [https://adshyam.github.io/](https://adshyam.github.io/)
+**Live Website:** [https://adshyam.github.io/personal_website/](https://adshyam.github.io/personal_website/)
 
 ---
 
@@ -63,7 +63,7 @@ Then open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser.
 ## Deployment & Custom Domain
 
 ### Automatic Deployment (GitHub Pages)
-Every push to the `main` branch automatically triggers [deploy-pages.yml](.github/workflows/deploy-pages.yml) and publishes `dist/` directly to **https://adshyam.github.io/** with HTTPS enabled.
+Every push to the `main` branch automatically triggers [deploy-pages.yml](.github/workflows/deploy-pages.yml) and publishes `dist/` directly to **https://adshyam.github.io/personal_website/** with HTTPS enabled.
 
 ### Connecting a Custom Domain Later (e.g., `.me` or `.com`)
 1. Purchase or claim a domain (for example, a free 1-year `.me` domain via the [GitHub Student Developer Pack](https://education.github.com/pack)).
