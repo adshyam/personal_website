@@ -691,7 +691,7 @@ def build_multimodal_signal(events: pd.DataFrame, prices: pd.DataFrame) -> pd.Da
     "Education: PhD in Computer Science (AI, USM - In Progress) | MS in Applied AI (USD) | BS in Applied Mathematics (UNM)",
     "Core Stack: Python, SQL, PySpark, PyTorch, TensorFlow, Scikit-Learn, XGBoost, LangGraph, LangChain, Azure OpenAI, Gemini, Claude, BERT/FinBERT, OpenCV, Detectron2, Neo4j, FAISS/HNSW/LeaNN, Docker, Kubernetes, MLflow, Databricks, Airflow (Azure, GCP, AWS)",
     "Highlights: Multi-agent banking workflows (Globant/Temenos), PhD Research Assistant on Quant Finance (USM), >50% vector storage cut via LeaNN (HTC Global), 70% -> 94% medical Document AI accuracy (Cardinal Health), NLP Team Lead (Harvard in Tech), AWS SageMaker/Lambda ML (Verizon), PySpark Fraud ML (Capital One).",
-    "Contact: shyamadhikari202@gmail.com | +1 513 360 8642 | LinkedIn: https://www.linkedin.com/in/shyam-adhikari | GitHub: https://github.com/adshyam"
+    "Contact: shyamadhikari202@gmail.com | +1 513 360 8642 | Portfolio: https://shyam-adhikari.me | LinkedIn: https://www.linkedin.com/in/shyam-adhikari | GitHub: https://github.com/adshyam"
   ].join("\n");
 
   copyBriefBtn?.addEventListener("click", async () => {
